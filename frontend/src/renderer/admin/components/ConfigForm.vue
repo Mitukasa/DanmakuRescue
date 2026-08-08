@@ -20,13 +20,13 @@
         <el-col :span="16">
           <el-form-item>
             <template #label>
-              <div style="display: flex; align-items: center; justify-content: space-between; width: 100%; white-space: nowrap">
-                <span>模型名称</span>
+              <div style="display: flex; align-items: center; justify-content: space-between; width: 100%; white-space: nowrap; padding-right: 8px">
+                <span style="flex-shrink: 0">模型名称</span>
                 <el-button
                   size="small"
                   :loading="loadingModels"
                   @click="fetchModels"
-                  style="width: 120px; flex-shrink: 0"
+                  style="width: 120px; flex-shrink: 0; margin-left: 12px"
                 >
                   {{ loadingModels ? '获取中...' : '拉取模型列表' }}
                 </el-button>
@@ -225,16 +225,12 @@
     </el-card>
 
     <!-- 操作按钮 -->
-    <el-row justify="end" :gutter="12">
-      <el-col :span="2">
-        <el-button :disabled="saving" style="width: 120px" @click="handleReset">重置</el-button>
-      </el-col>
-      <el-col :span="2">
-        <el-button type="primary" :loading="saving" style="width: 120px" @click="handleSave">
-          {{ saving ? '保存中...' : '保存配置' }}
-        </el-button>
-      </el-col>
-    </el-row>
+    <div style="display: flex; justify-content: flex-end; gap: 16px; margin-top: 20px; padding-top: 20px; border-top: 1px solid #3a3a5c">
+      <el-button :disabled="saving" style="width: 120px" @click="handleReset">重置</el-button>
+      <el-button type="primary" :loading="saving" style="width: 120px" @click="handleSave">
+        {{ saving ? '保存中...' : '保存配置' }}
+      </el-button>
+    </div>
   </el-form>
 </template>
 
@@ -453,6 +449,7 @@ async function handleTestDouyin() {
 
 <style scoped>
 .config-form {
-  max-width: 1200px;
+  max-width: 1400px;
+  padding-bottom: 20px;
 }
 </style>
