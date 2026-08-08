@@ -20,7 +20,8 @@ async function request<T>(url: string, options?: RequestInit): Promise<T> {
 
 // ============ 知识库 ============
 export async function getKnowledgeDocs(): Promise<{ docs: KnowledgeDoc[] }> {
-  return request('/knowledge')
+  const res = await request<{ success: boolean; data: any }>('/knowledge')
+  return { docs: res.data || [] }
 }
 
 export function uploadDocument(file: File, onProgress?: (percent: number) => void): Promise<{ ok: boolean; doc?: KnowledgeDoc }> {
@@ -61,7 +62,8 @@ export async function deleteDocument(id: string): Promise<{ ok: boolean }> {
 
 // ============ 配置 ============
 export async function getConfig(): Promise<AppConfig> {
-  return request('/config')
+  const res = await request<{ success: boolean; data: any }>('/config')
+  return res.data as AppConfig
 }
 
 export async function saveConfig(section: string, config: Record<string, any>): Promise<any> {
@@ -73,12 +75,17 @@ export async function saveConfig(section: string, config: Record<string, any>): 
 
 // ============ LLM 模型列表 ============
 export async function getLLMModels(): Promise<{ models: Array<{ id: string; name: string }> }> {
-  return request('/llm/models')
+  const res = await request<{ success: boolean; data: any }>('/llm/models')
+  // 后端返回 { success, data: [{id, name}...] }，转为前端需要的格式
+  const list = res.data || []
+  return { models: list }
 }
 
 // ============ 历史记录 ============
 export async function getHistory(): Promise<{ items: ReplyResult[] }> {
-  return request('/history')
+  const res = await request<{ success: boolean; data: any }>('/history')
+  // 后端返回 { success, data: { items, total, page } }
+  return { items: res.data?.items || [] }
 }
 
 // ============ Electron 悬浮窗控制 ============
