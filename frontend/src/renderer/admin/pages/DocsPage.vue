@@ -32,7 +32,7 @@
               <span>产品简介</span>
             </div>
           </template>
-          <p><strong>弹幕救场</strong>是一款直播辅助工具，帮助主播实时回答观众弹幕问题。</p>
+          <p><strong>直播弹幕助手</strong>是一款直播辅助工具，帮助主播实时回答观众弹幕问题。</p>
           <ul>
             <li>自动读取直播间弹幕</li>
             <li>AI 智能识别问题类型（产品问题 / 通用问题 / 闲聊）</li>
@@ -56,7 +56,6 @@
               <div class="step-content">
                 <h4>配置 LLM</h4>
                 <p>进入「系统配置」→「LLM 配置」，填写 API Key，选择模型。</p>
-                <el-tag type="info" size="small">推荐 DeepSeek，性价比高</el-tag>
                 <el-tag type="info" size="small">也支持 Ollama 本地模型</el-tag>
               </div>
             </div>
@@ -111,61 +110,21 @@
           <template #header>
             <div class="section-header">
               <el-icon><Cpu /></el-icon>
-              <span>Ollama 本地模型部署</span>
+              <span>Ollama 本地模型连接</span>
             </div>
           </template>
 
-          <p>使用 Ollama 可以在本地运行大模型，无需联网，数据完全私有。</p>
+          <p>如果你已经在本地运行了 Ollama 并下载了模型，可以直接连接到本程序使用。</p>
 
-          <h4>系统要求</h4>
-          <el-table :data="systemRequirements" style="width: 100%; margin: 12px 0">
-            <el-table-column prop="os" label="系统" width="100" />
-            <el-table-column prop="requirement" label="要求" />
-          </el-table>
+          <h4>前提条件</h4>
+          <ul>
+            <li>Ollama 已安装并正在运行</li>
+            <li>已通过 <code>ollama pull</code> 下载了模型</li>
+            <li>可通过 <code>ollama list</code> 查看已下载的模型</li>
+          </ul>
 
-          <h4>硬件要求</h4>
-          <el-table :data="hardwareRequirements" style="width: 100%; margin: 12px 0">
-            <el-table-column prop="component" label="组件" width="100" />
-            <el-table-column prop="minimum" label="最低要求" />
-            <el-table-column prop="recommended" label="推荐配置" />
-          </el-table>
-
-          <h4>显存与模型大小</h4>
-          <el-table :data="vramRequirements" style="width: 100%; margin: 12px 0">
-            <el-table-column prop="model" label="模型规模" width="100" />
-            <el-table-column prop="size" label="文件大小" />
-            <el-table-column prop="vram" label="显存需求" />
-          </el-table>
-
-          <h4>安装步骤</h4>
-          <div class="code-block">
-            <div class="code-header">
-              <span>Windows 安装</span>
-            </div>
-            <pre><code>1. 访问 https://ollama.com/download/OllamaSetup.exe
-2. 下载安装包并运行
-3. 安装完成后 Ollama 自动启动</code></pre>
-          </div>
-
-          <h4>拉取模型</h4>
-          <div class="code-block">
-            <div class="code-header">
-              <span>命令行</span>
-            </div>
-            <pre><code># 拉取通义千问（推荐，中文效果好）
-ollama pull qwen2.5:7b
-
-# 拉取 Llama 3
-ollama pull llama3:8b
-
-# 拉取 DeepSeek 推理模型
-ollama pull deepseek-r1:7b
-
-# 测试运行
-ollama run qwen2.5:7b</code></pre>
-          </div>
-
-          <h4>在弹幕救场中配置</h4>
+          <h4>在本程序中配置</h4>
+          <p>进入「系统配置」→「LLM 配置」，按以下内容填写：</p>
           <el-table :data="ollamaConfig" style="width: 100%; margin: 12px 0">
             <el-table-column prop="item" label="配置项" width="120" />
             <el-table-column prop="value" label="填写内容" />
@@ -178,10 +137,19 @@ ollama run qwen2.5:7b</code></pre>
             style="margin-top: 12px"
           >
             <template #default>
-              Ollama 不需要 API Key，地址填 <code>http://localhost:11434/v1</code> 即可。
-              模型名称要与 <code>ollama pull</code> 时用的名称一致。
+              <p style="margin: 0">1. 选择提供商为「Ollama (本地)」时，API Key 输入框会隐藏</p>
+              <p style="margin: 4px 0 0">2. 模型名称要与 <code>ollama list</code> 显示的完全一致</p>
             </template>
           </el-alert>
+
+          <h4>验证连接</h4>
+          <p>配置完成后，在「控制台」页面可以查看 LLM 连接状态。</p>
+          <p>如果连接失败，请检查：</p>
+          <ol>
+            <li>Ollama 服务是否正在运行</li>
+            <li>API 地址是否正确（默认 <code>http://localhost:11434/v1</code>）</li>
+            <li>模型名称是否拼写正确</li>
+          </ol>
         </el-card>
 
         <!-- 悬浮窗使用说明 -->
@@ -390,7 +358,7 @@ import { InfoFilled, VideoPlay, Monitor, Document, ChatLineSquare, QuestionFille
 const sections = [
   { id: 'section-intro', title: '产品简介' },
   { id: 'section-quickstart', title: '快速开始' },
-  { id: 'section-ollama', title: 'Ollama 本地部署' },
+  { id: 'section-ollama', title: 'Ollama 连接' },
   { id: 'section-overlay', title: '悬浮窗说明' },
   { id: 'section-knowledge', title: '知识库管理' },
   { id: 'section-style', title: '回复风格' },
@@ -430,24 +398,6 @@ onUnmounted(() => {
 })
 
 // 数据
-const systemRequirements = [
-  { os: 'Windows', requirement: 'Windows 10+ (64位)' },
-  { os: 'macOS', requirement: 'macOS 11+' },
-  { os: 'Linux', requirement: '大部分发行版' },
-]
-
-const hardwareRequirements = [
-  { component: '内存', minimum: '8GB', recommended: '16GB+' },
-  { component: 'GPU', minimum: '无（CPU运行）', recommended: 'NVIDIA 6GB+ 显存' },
-  { component: '硬盘', minimum: '10GB+', recommended: 'SSD' },
-]
-
-const vramRequirements = [
-  { model: '7B 参数', size: '~4GB', vram: '6GB+' },
-  { model: '13B 参数', size: '~8GB', vram: '10GB+' },
-  { model: '34B 参数', size: '~20GB', vram: '24GB+' },
-]
-
 const ollamaConfig = [
   { item: '提供商', value: 'Ollama (本地)' },
   { item: 'API 地址', value: 'http://localhost:11434/v1' },
@@ -478,7 +428,7 @@ const replyStyles = [
 
 /* 左侧导航栏 */
 .docs-nav {
-  width: 200px;
+  width: 180px;
   position: fixed;
   top: 0;
   left: 220px;  /* sidebar 宽度 */
@@ -526,7 +476,7 @@ const replyStyles = [
 /* 右侧内容区 */
 .docs-main {
   flex: 1;
-  margin-left: 420px;  /* sidebar + nav 宽度 */
+  margin-left: 400px;  /* sidebar(220) + nav(180) */
   padding: 20px;
   max-width: 900px;
 }
