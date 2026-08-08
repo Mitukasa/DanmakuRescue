@@ -82,10 +82,13 @@ export async function getLLMModels(): Promise<{ models: Array<{ id: string; name
 }
 
 // ============ 历史记录 ============
-export async function getHistory(): Promise<{ items: ReplyResult[] }> {
-  const res = await request<{ success: boolean; data: any }>('/history')
+export async function getHistory(page: number = 1, pageSize: number = 20): Promise<{ items: ReplyResult[]; total: number }> {
+  const res = await request<{ success: boolean; data: any }>(`/history?page=${page}&page_size=${pageSize}`)
   // 后端返回 { success, data: { items, total, page } }
-  return { items: res.data?.items || [] }
+  return {
+    items: res.data?.items || [],
+    total: res.data?.total || 0,
+  }
 }
 
 // ============ Electron 悬浮窗控制 ============
