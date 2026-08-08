@@ -65,6 +65,19 @@ class ReplyResult(BaseModel):
     context: Optional[str] = None
 
 
+# ============ 历史记录 ============
+
+class HistoryRecord(BaseModel):
+    """回复历史记录条目"""
+    danmaku_id: str
+    danmaku_content: str
+    reply: str
+    intent: IntentType
+    source: ReplySource
+    context: Optional[str] = None
+    created_at: str = Field(description="ISO 格式时间戳")
+
+
 # ============ 知识库 ============
 
 class KnowledgeDoc(BaseModel):

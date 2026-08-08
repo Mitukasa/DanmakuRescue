@@ -64,14 +64,35 @@ export async function getConfig(): Promise<AppConfig> {
   return request('/config')
 }
 
-export async function saveConfig(config: Partial<AppConfig>): Promise<AppConfig> {
-  return request('/config', {
+export async function saveConfig(section: string, config: Record<string, any>): Promise<any> {
+  return request(`/config?section=${section}`, {
     method: 'PUT',
     body: JSON.stringify(config),
   })
 }
 
+// ============ LLM 模型列表 ============
+export async function getLLMModels(): Promise<{ models: Array<{ id: string; name: string }> }> {
+  return request('/llm/models')
+}
+
 // ============ 历史记录 ============
 export async function getHistory(): Promise<{ items: ReplyResult[] }> {
   return request('/history')
+}
+
+// ============ Electron 悬浮窗控制 ============
+export async function getElectronStatus(): Promise<{ running: boolean; pid: number | null }> {
+  const res = await request<{ success: boolean; data: any }>('/electron/status')
+  return res.data
+}
+
+export async function startElectron(): Promise<{ running: boolean; message: string }> {
+  const res = await request<{ success: boolean; data: any; message: string }>('/electron/start', { method: 'POST' })
+  return { running: res.data?.running ?? false, message: res.message }
+}
+
+export async function stopElectron(): Promise<{ running: boolean; message: string }> {
+  const res = await request<{ success: boolean; data: any; message: string }>('/electron/stop', { method: 'POST' })
+  return { running: res.data?.running ?? false, message: res.message }
 }

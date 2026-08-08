@@ -91,13 +91,16 @@ def create_app() -> FastAPI:
     )
 
     # 注册路由
-    from app.routers import danmaku, reply, knowledge
+    from app.routers import danmaku, reply, knowledge, history, llm, electron
     from app.routers.ws import router as ws_router
 
     app.include_router(ws_router)
     app.include_router(danmaku.router)
     app.include_router(reply.router)
     app.include_router(knowledge.router)
+    app.include_router(history.router)
+    app.include_router(llm.router)
+    app.include_router(electron.router)
 
     # 配置 API（直接定义在 main 中，避免单独文件）
     _register_config_routes(app)

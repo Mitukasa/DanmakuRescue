@@ -24,6 +24,7 @@ import { useRoute } from 'vue-router'
 const route = useRoute()
 
 const navItems = [
+  { path: '/dashboard', icon: '📊', label: '控制台' },
   { path: '/knowledge', icon: '📚', label: '知识库管理' },
   { path: '/config', icon: '⚙️', label: '系统配置' },
   { path: '/history', icon: '📋', label: '历史记录' },

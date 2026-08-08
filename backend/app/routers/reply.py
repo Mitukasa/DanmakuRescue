@@ -23,6 +23,7 @@ from app.services.rag_service import rag_service
 from app.services.search_service import search_service
 from app.services.llm_service import llm_service
 from app.core.ws_manager import ws_manager
+from app.routers.history import save_reply_to_history
 
 logger = logging.getLogger("danmaku_rescue.routers.reply")
 
@@ -53,15 +54,20 @@ async def generate_reply(request: ReplyRequest):
             # 通过 WebSocket 广播每条回复
             await ws_manager.broadcast_reply(result.model_dump())
 
+            # 记录到历史
+            save_reply_to_history(result)
+
         except Exception as e:
             logger.error(f"处理弹幕失败 (id={danmaku.id}): {e}")
-            results.append(ReplyResult(
+            err_result = ReplyResult(
                 danmaku_id=danmaku.id,
                 danmaku_content=danmaku.content,
                 reply=f"处理失败: {e}",
                 intent=IntentType.GENERAL,
                 source=ReplySource.LLM,
-            ))
+            )
+            results.append(err_result)
+            save_reply_to_history(err_result)
 
     return APIResponse(
         success=True,

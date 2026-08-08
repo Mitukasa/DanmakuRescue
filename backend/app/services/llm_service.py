@@ -141,6 +141,21 @@ class LLMService:
             logger.warning(f"LLM 返回非 JSON 内容: {raw[:200]}")
             return {"raw": raw}
 
+    async def list_models(self) -> list[dict]:
+        """获取上游 LLM 可用模型列表（调用 /v1/models）"""
+        if not self._client:
+            self._refresh_client()
+
+        try:
+            models_resp = await self._client.models.list()
+            result = []
+            for m in models_resp.data:
+                result.append({"id": m.id, "name": m.id})
+            return result
+        except Exception as e:
+            logger.warning(f"获取模型列表失败: {e}")
+            return []
+
 
 # 全局单例
 llm_service = LLMService()

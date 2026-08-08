@@ -1,6 +1,7 @@
 {
   "name": "danmaku-rescue",
   "version": "1.0.0",
+  "type": "module",
   "description": "弹幕救场 - 透明悬浮窗",
   "main": "dist/main/index.js",
   "scripts": {
@@ -11,7 +12,10 @@
     "electron:build": "vite build && electron-builder"
   },
   "dependencies": {
-    "electron-updater": "^6.1.7"
+    "@vitejs/plugin-vue": "^6.0.8",
+    "electron-updater": "^6.1.7",
+    "vue": "^3.5.41",
+    "vue-router": "^4.6.4"
   },
   "devDependencies": {
     "electron": "^28.3.3",

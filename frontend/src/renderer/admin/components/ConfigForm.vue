@@ -15,8 +15,26 @@
           </select>
         </div>
         <div class="form-group flex-2">
-          <label class="form-label">模型名称</label>
-          <input v-model="form.llm.model" class="form-input" placeholder="如 deepseek-chat" />
+          <div class="model-label-row">
+            <label class="form-label" style="margin-bottom: 0">模型名称</label>
+            <button
+              class="btn-fetch-models"
+              :disabled="loadingModels"
+              @click="fetchModels"
+              type="button"
+            >
+              {{ loadingModels ? '获取中...' : '🔄 拉取模型列表' }}
+            </button>
+          </div>
+          <select v-if="models.length > 0" v-model="form.llm.model" class="form-select">
+            <option v-for="m in models" :key="m.id" :value="m.id">{{ m.name || m.id }}</option>
+          </select>
+          <input
+            v-model="form.llm.model"
+            class="form-input"
+            :placeholder="models.length > 0 ? '或手动输入模型名称' : '如 deepseek-chat'"
+          />
+          <div v-if="modelsError" class="field-hint error">{{ modelsError }}</div>
         </div>
       </div>
 
@@ -116,8 +134,8 @@
 </template>
 
 <script setup lang="ts">
-import { inject, reactive, watch } from 'vue'
-import { saveConfig } from '../services/api'
+import { inject, reactive, ref, watch } from 'vue'
+import { saveConfig, getLLMModels } from '../services/api'
 
 interface ConfigForm {
   llm: {
@@ -176,29 +194,54 @@ watch(() => props.initialData, (val) => {
   }
 }, { immediate: true })
 
-const saving = false
+const saving = ref(false)
+const models = ref<Array<{ id: string; name: string }>>([])
+const loadingModels = ref(false)
+const modelsError = ref('')
+
+async function fetchModels() {
+  loadingModels.value = true
+  modelsError.value = ''
+  try {
+    const res = await getLLMModels()
+    models.value = res.models || []
+    if (models.value.length === 0) {
+      modelsError.value = '未获取到可用模型'
+    }
+  } catch (err: any) {
+    modelsError.value = err.message || '获取模型列表失败，请手动输入'
+  } finally {
+    loadingModels.value = false
+  }
+}
 
 async function handleSave() {
+  saving.value = true
   try {
-    await saveConfig({
-      llm: {
+    await Promise.all([
+      saveConfig('llm', {
         provider: form.llm.provider,
         model: form.llm.model,
+        api_key: form.llm.api_key,
+        base_url: form.llm.base_url,
+        temperature: form.llm.temperature,
         max_tokens: form.llm.max_tokens,
-      },
-      reply: {
+      }),
+      saveConfig('reply', {
         max_length: form.reply.max_length,
         style: form.reply.style,
-      },
-      search: {
+      }),
+      saveConfig('search', {
         enabled: form.search.enabled,
         engine: form.search.engine,
-      },
-    })
+      }),
+    ])
     showToast('success', '配置已保存')
     emit('saved')
   } catch (err: any) {
     showToast('error', err.message || '保存失败')
+  } finally {
+    saving.value = false
   }
 }
 
@@ -246,6 +289,47 @@ function handleReset() {
 
 .room-input {
   max-width: 200px;
+}
+
+.model-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.btn-fetch-models {
+  background: var(--bg-tertiary, #252540);
+  color: var(--accent, #00d4aa);
+  border: 1px solid var(--accent, #00d4aa);
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  margin-left: auto;
+}
+
+.btn-fetch-models:hover:not(:disabled) {
+  background: var(--accent, #00d4aa);
+  color: var(--bg-primary, #1a1a2e);
+}
+
+.btn-fetch-models:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.field-hint {
+  font-size: 12px;
+  margin-top: 4px;
+  color: var(--text-secondary, #a0a0b8);
+}
+
+.field-hint.error {
+  color: #ff6b6b;
 }
 
 .form-actions {
