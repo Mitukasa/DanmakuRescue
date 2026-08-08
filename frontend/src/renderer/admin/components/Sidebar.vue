@@ -32,6 +32,11 @@
       <span>历史记录</span>
     </el-menu-item>
 
+    <el-menu-item index="/docs">
+      <el-icon><Reading /></el-icon>
+      <span>使用文档</span>
+    </el-menu-item>
+
     <div class="sidebar-footer">
       <span>v0.1.0</span>
     </div>
@@ -41,7 +46,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { Monitor, Document, Setting, Clock } from '@element-plus/icons-vue'
+import { Monitor, Document, Setting, Clock, Reading } from '@element-plus/icons-vue'
 
 const route = useRoute()
 const currentPath = computed(() => route.path)
