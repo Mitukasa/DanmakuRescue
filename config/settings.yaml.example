@@ -61,6 +61,10 @@ platforms:
   wechat:
     enabled: false
     room_id: ""
+  # BarrageGrab 多平台弹幕转发（需要单独运行 BarrageGrab 程序）
+  barrage_grab:
+    enabled: false
+    ws_url: "ws://127.0.0.1:8888"
 
 # WebSocket
 websocket:
