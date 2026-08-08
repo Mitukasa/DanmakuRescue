@@ -84,20 +84,22 @@ class LLMService:
         messages.append({"role": "user", "content": prompt})
 
         try:
-            # 推理模型（deepseek-r1系列/v4-flash）会把内容放在 reasoning_content 里
-            # 使用 extra_body 禁用推理，强制输出到 content
-            extra_kwargs = {}
-            if "flash" in model.lower() or "r1" in model.lower():
-                extra_kwargs["extra_body"] = {"include_reasoning": False}
-
             response = await self._client.chat.completions.create(
                 model=model,
                 messages=messages,
                 temperature=temp,
                 max_tokens=tokens,
-                **extra_kwargs,
             )
-            content = response.choices[0].message.content or ""
+            choice = response.choices[0]
+            content = choice.message.content or ""
+
+            # 兼容推理模型：content 为空时从 reasoning_content 提取
+            if not content.strip():
+                reasoning = getattr(choice.message, 'reasoning_content', None) or ""
+                if reasoning.strip():
+                    logger.info(f"模型 {model} content 为空，使用 reasoning_content")
+                    content = reasoning
+
             logger.debug(f"LLM 响应 (model={model}): {content[:100]}...")
             return content.strip()
 
