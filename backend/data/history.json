@@ -115,5 +115,23 @@
     "source": "search",
     "context": "（无搜索结果）",
     "created_at": "2026-08-08T08:43:40.883473+00:00"
+  },
+  {
+    "danmaku_id": "test3",
+    "danmaku_content": "how much",
+    "reply": "",
+    "intent": "GENERAL",
+    "source": "search",
+    "context": "（无搜索结果）",
+    "created_at": "2026-08-08T09:02:01.358009+00:00"
+  },
+  {
+    "danmaku_id": "test4",
+    "danmaku_content": "how much is this",
+    "reply": "这款价格是XXX元，具体看你要哪个规格，链接里有标价，点进去就能看到。",
+    "intent": "PRODUCT",
+    "source": "search",
+    "context": "（无搜索结果）",
+    "created_at": "2026-08-08T09:04:13.769546+00:00"
   }
 ]

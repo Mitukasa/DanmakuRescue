@@ -5,7 +5,7 @@
 llm:
   provider: ""                     # deepseek / openai / qwen / ollama
   api_key: ""                      # API Key（Ollama 不需要）
-  model: ""                        # 模型名称
+  model: "deepseek-chat"         # 模型名称
   base_url: ""                     # API 地址
   temperature: 0.3
   max_tokens: 100
