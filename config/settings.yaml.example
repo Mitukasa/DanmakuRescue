@@ -55,6 +55,12 @@ platforms:
   bilibili:
     enabled: false
     room_id: 0
+  douyin:
+    enabled: false
+    room_id: ""
+  wechat:
+    enabled: false
+    room_id: ""
 
 # WebSocket
 websocket:

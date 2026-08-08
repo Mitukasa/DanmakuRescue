@@ -128,8 +128,10 @@ def _register_config_routes(app: FastAPI) -> None:
             "llm": {
                 "provider": cfg.get("llm", {}).get("provider", ""),
                 "model": cfg.get("llm", {}).get("model", ""),
-                "max_tokens": cfg.get("llm", {}).get("max_tokens", 100),
+                "max_tokens": cfg.get("llm", {}).get("max_tokens", 256),
                 "has_api_key": bool(cfg.get("llm", {}).get("api_key", "")),
+                "base_url": cfg.get("llm", {}).get("base_url", ""),
+                "temperature": cfg.get("llm", {}).get("temperature", 0.3),
             },
             "reply": {
                 "max_length": cfg.get("reply", {}).get("max_length", 50),
@@ -139,6 +141,7 @@ def _register_config_routes(app: FastAPI) -> None:
                 "enabled": cfg.get("search", {}).get("enabled", True),
                 "engine": cfg.get("search", {}).get("engine", "duckduckgo"),
             },
+            "platforms": cfg.get("platforms", {}),
         }
         return APIResponse(success=True, data=safe_config)
 
@@ -151,7 +154,7 @@ def _register_config_routes(app: FastAPI) -> None:
             section: 配置段落 (llm / reply / search)
             updates: 要更新的字段
         """
-        allowed_sections = {"llm", "reply", "search", "rag", "intent"}
+        allowed_sections = {"llm", "reply", "search", "rag", "intent", "platforms"}
         if section not in allowed_sections:
             return APIResponse(
                 success=False,

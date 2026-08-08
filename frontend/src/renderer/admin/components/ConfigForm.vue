@@ -122,6 +122,38 @@
           />
         </div>
       </div>
+
+      <div class="platform-row">
+        <label class="checkbox-wrap">
+          <input v-model="form.platforms.douyin.enabled" type="checkbox" />
+          <span>抖音</span>
+        </label>
+        <div class="platform-field">
+          <label class="form-label">直播间 ID</label>
+          <input
+            v-model="form.platforms.douyin.room_id"
+            class="form-input room-input"
+            placeholder="输入直播间 ID"
+            :disabled="!form.platforms.douyin.enabled"
+          />
+        </div>
+      </div>
+
+      <div class="platform-row">
+        <label class="checkbox-wrap">
+          <input v-model="form.platforms.wechat.enabled" type="checkbox" />
+          <span>视频号</span>
+        </label>
+        <div class="platform-field">
+          <label class="form-label">直播间 ID</label>
+          <input
+            v-model="form.platforms.wechat.room_id"
+            class="form-input room-input"
+            placeholder="输入直播间 ID"
+            :disabled="!form.platforms.wechat.enabled"
+          />
+        </div>
+      </div>
     </div>
 
     <!-- 操作按钮 -->
@@ -156,10 +188,9 @@ interface ConfigForm {
     engine: string
   }
   platforms: {
-    bilibili: {
-      enabled: boolean
-      room_id: number
-    }
+    bilibili: { enabled: boolean; room_id: number }
+    douyin: { enabled: boolean; room_id: string }
+    wechat: { enabled: boolean; room_id: string }
   }
 }
 
@@ -174,10 +205,14 @@ const emit = defineEmits<{
 const showToast = inject<(type: 'success' | 'error' | 'info', msg: string) => void>('showToast')!
 
 const form = reactive<ConfigForm>({
-  llm: { provider: 'deepseek', model: 'deepseek-chat', api_key: '', base_url: '', temperature: 0.3, max_tokens: 100 },
+  llm: { provider: 'deepseek', model: 'deepseek-chat', api_key: '', base_url: '', temperature: 0.3, max_tokens: 256 },
   reply: { max_length: 50, style: '口语化' },
   search: { enabled: true, engine: 'duckduckgo' },
-  platforms: { bilibili: { enabled: false, room_id: 0 } },
+  platforms: {
+    bilibili: { enabled: false, room_id: 0 },
+    douyin: { enabled: false, room_id: '' },
+    wechat: { enabled: false, room_id: '' },
+  },
 })
 
 watch(() => props.initialData, (val) => {
@@ -187,6 +222,8 @@ watch(() => props.initialData, (val) => {
     Object.assign(form.search, val.search || {})
     if (val.platforms) {
       Object.assign(form.platforms.bilibili, val.platforms.bilibili || {})
+      Object.assign(form.platforms.douyin, val.platforms.douyin || {})
+      Object.assign(form.platforms.wechat, val.platforms.wechat || {})
     }
     if (val.llm?.api_key !== undefined) form.llm.api_key = val.llm.api_key
     if (val.llm?.base_url !== undefined) form.llm.base_url = val.llm.base_url
@@ -270,6 +307,11 @@ async function handleSave() {
         enabled: form.search.enabled,
         engine: form.search.engine,
       }),
+      saveConfig('platforms', {
+        bilibili: form.platforms.bilibili,
+        douyin: form.platforms.douyin,
+        wechat: form.platforms.wechat,
+      }),
     ])
     showToast('success', '配置已保存')
     emit('saved')
@@ -288,6 +330,8 @@ function handleReset() {
     Object.assign(form.search, props.initialData.search || {})
     if (props.initialData.platforms) {
       Object.assign(form.platforms.bilibili, props.initialData.platforms.bilibili || {})
+      Object.assign(form.platforms.douyin, props.initialData.platforms.douyin || {})
+      Object.assign(form.platforms.wechat, props.initialData.platforms.wechat || {})
     }
     if (props.initialData.llm?.api_key !== undefined) form.llm.api_key = props.initialData.llm.api_key
     if (props.initialData.llm?.base_url !== undefined) form.llm.base_url = props.initialData.llm.base_url
