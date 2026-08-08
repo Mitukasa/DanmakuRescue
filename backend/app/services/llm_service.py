@@ -84,6 +84,19 @@ class LLMService:
         messages.append({"role": "user", "content": prompt})
 
         try:
+            # 构建请求参数
+            create_params = {
+                "model": model,
+                "messages": messages,
+                "temperature": temp,
+                "max_tokens": tokens,
+            }
+
+            # 对于 Ollama 的 qwen3 模型，关闭思考模式
+            if "qwen3" in model.lower() and ("localhost" in cfg.get("base_url", "") or "127.0.0.1" in cfg.get("base_url", "")):
+                create_params["extra_body"] = {"think": False}
+
+            response = await self._client.chat.completions.create(**create_params)
             response = await self._client.chat.completions.create(
                 model=model,
                 messages=messages,

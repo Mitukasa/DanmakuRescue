@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import logging
+import time
 from typing import Any
 
 from fastapi import APIRouter
@@ -77,12 +78,21 @@ async def generate_reply(request: ReplyRequest):
 
 
 async def _process_single_danmaku(danmaku: Danmaku) -> ReplyResult:
-    """处理单条弹幕，生成回复"""
+    """处理单条弹幕，生成回复（带链路追踪）"""
+    trace_start = time.time()
+    trace_log = []
+
+    def trace(step: str):
+        elapsed = time.time() - trace_start
+        trace_log.append(f"[{elapsed:.2f}s] {step}")
+        logger.info(f"[链路追踪] {step} (累计 {elapsed:.2f}s)")
+
+    trace("开始处理")
 
     # Step 1: 意图识别
     intent_result = await intent_service.classify(danmaku)
     intent = intent_result.intent
-    logger.info(f"弹幕 '{danmaku.content[:30]}' → 意图: {intent.value}")
+    trace(f"意图识别完成: {intent.value}")
 
     # Step 2: 根据意图获取上下文
     context = ""
@@ -98,21 +108,24 @@ async def _process_single_danmaku(danmaku: Danmaku) -> ReplyResult:
         if rag_results:
             context = "\n\n".join(r["chunk"] for r in rag_results)
             source = ReplySource.RAG
-            logger.info(f"RAG 检索: {len(rag_results)} 条相关文档")
+            trace(f"RAG 检索完成: {len(rag_results)} 条")
         else:
             # RAG 无结果，尝试搜索
             context = await search_service.search_and_format(danmaku.content)
             source = ReplySource.SEARCH
+            trace("联网搜索完成（RAG无结果）")
 
     elif intent == IntentType.GENERAL:
         # 通用知识 → 联网搜索
         context = await search_service.search_and_format(danmaku.content)
         source = ReplySource.SEARCH
+        trace("联网搜索完成")
 
     else:
         # CHITCHAT → 直接 LLM
         context = "（闲聊，无需额外知识）"
         source = ReplySource.LLM
+        trace("跳过检索（闲聊）")
 
     # Step 3: 调用 LLM 生成回复
     reply_cfg = get_reply_config()
@@ -143,11 +156,17 @@ async def _process_single_danmaku(danmaku: Danmaku) -> ReplyResult:
     else:
         prompt = f"观众弹幕：{danmaku.content}\n\n请简要回答："
 
+    trace("开始调用 LLM")
     try:
         reply_text = await llm_service.chat(prompt, system_prompt, max_tokens=max_length * 2)
+        trace(f"LLM 回复完成: {len(reply_text)} 字")
     except Exception as e:
         logger.error(f"LLM 生成回复失败: {e}")
         reply_text = f"（回复生成失败: {e}）"
+        trace(f"LLM 失败: {e}")
+
+    total_time = time.time() - trace_start
+    logger.info(f"[链路追踪] 总耗时 {total_time:.2f}s | {' → '.join(trace_log)}")
 
     return ReplyResult(
         danmaku_id=danmaku.id,

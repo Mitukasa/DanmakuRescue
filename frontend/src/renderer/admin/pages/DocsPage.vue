@@ -56,7 +56,7 @@
               <div class="step-content">
                 <h4>配置 LLM</h4>
                 <p>进入「系统配置」→「LLM 配置」，填写 API Key，选择模型。</p>
-                <el-tag type="info" size="small">也支持 Ollama 本地模型</el-tag>
+                <el-tag type="info" size="small">推荐 DeepSeek，性价比高</el-tag>
               </div>
             </div>
 
@@ -103,53 +103,6 @@
               </div>
             </div>
           </div>
-        </el-card>
-
-        <!-- Ollama 本地部署 -->
-        <el-card id="section-ollama" class="docs-section">
-          <template #header>
-            <div class="section-header">
-              <el-icon><Cpu /></el-icon>
-              <span>Ollama 本地模型连接</span>
-            </div>
-          </template>
-
-          <p>如果你已经在本地运行了 Ollama 并下载了模型，可以直接连接到本程序使用。</p>
-
-          <h4>前提条件</h4>
-          <ul>
-            <li>Ollama 已安装并正在运行</li>
-            <li>已通过 <code>ollama pull</code> 下载了模型</li>
-            <li>可通过 <code>ollama list</code> 查看已下载的模型</li>
-          </ul>
-
-          <h4>在本程序中配置</h4>
-          <p>进入「系统配置」→「LLM 配置」，按以下内容填写：</p>
-          <el-table :data="ollamaConfig" style="width: 100%; margin: 12px 0">
-            <el-table-column prop="item" label="配置项" width="120" />
-            <el-table-column prop="value" label="填写内容" />
-          </el-table>
-
-          <el-alert
-            title="提示"
-            type="info"
-            :closable="false"
-            style="margin-top: 12px"
-          >
-            <template #default>
-              <p style="margin: 0">1. 选择提供商为「Ollama (本地)」时，API Key 输入框会隐藏</p>
-              <p style="margin: 4px 0 0">2. 模型名称要与 <code>ollama list</code> 显示的完全一致</p>
-            </template>
-          </el-alert>
-
-          <h4>验证连接</h4>
-          <p>配置完成后，在「控制台」页面可以查看 LLM 连接状态。</p>
-          <p>如果连接失败，请检查：</p>
-          <ol>
-            <li>Ollama 服务是否正在运行</li>
-            <li>API 地址是否正确（默认 <code>http://localhost:11434/v1</code>）</li>
-            <li>模型名称是否拼写正确</li>
-          </ol>
         </el-card>
 
         <!-- 悬浮窗使用说明 -->
@@ -273,16 +226,6 @@
                 <li>检查系统配置中的 LLM 配置，确认 API Key 有效</li>
                 <li>检查模型名称是否正确（推荐 deepseek-chat）</li>
                 <li>查看后端日志确认是否有错误</li>
-                <li>如使用 Ollama，确认 Ollama 已启动且模型已下载</li>
-              </ol>
-            </el-collapse-item>
-
-            <el-collapse-item title="Ollama 本地模型没有响应？">
-              <ol>
-                <li>检查 Ollama 是否在运行（任务栏应有 Ollama 图标）</li>
-                <li>确认 API 地址填写正确：<code>http://localhost:11434/v1</code></li>
-                <li>确认模型已下载：<code>ollama list</code></li>
-                <li>尝试命令行测试：<code>ollama run qwen2.5:7b</code></li>
               </ol>
             </el-collapse-item>
 
@@ -342,7 +285,7 @@
             <li><strong>意图识别</strong> - 区分产品问题 / 通用问题 / 闲聊</li>
             <li><strong>RAG 检索</strong> - 智能分块 + 向量检索 + Small-to-Big</li>
             <li><strong>联网搜索</strong> - DuckDuckGo 搜索补充</li>
-            <li><strong>LLM 服务</strong> - 兼容 DeepSeek / OpenAI / Ollama 等</li>
+            <li><strong>LLM 服务</strong> - 兼容 DeepSeek / OpenAI / 通义千问等</li>
           </ul>
         </el-card>
       </div>
@@ -358,7 +301,6 @@ import { InfoFilled, VideoPlay, Monitor, Document, ChatLineSquare, QuestionFille
 const sections = [
   { id: 'section-intro', title: '产品简介' },
   { id: 'section-quickstart', title: '快速开始' },
-  { id: 'section-ollama', title: 'Ollama 连接' },
   { id: 'section-overlay', title: '悬浮窗说明' },
   { id: 'section-knowledge', title: '知识库管理' },
   { id: 'section-style', title: '回复风格' },
@@ -398,13 +340,6 @@ onUnmounted(() => {
 })
 
 // 数据
-const ollamaConfig = [
-  { item: '提供商', value: 'Ollama (本地)' },
-  { item: 'API 地址', value: 'http://localhost:11434/v1' },
-  { item: 'API Key', value: '任意填写（不需要）' },
-  { item: '模型名称', value: 'qwen2.5:7b（或你下载的模型名）' },
-]
-
 const chunkStrategies = [
   { type: '短文档', strategy: '语义分块', desc: '< 10万字，用 Embedding 相似度切分' },
   { type: '长文档', strategy: '层级分块', desc: '>= 10万字，父块 2000字 + 子块 400字' },

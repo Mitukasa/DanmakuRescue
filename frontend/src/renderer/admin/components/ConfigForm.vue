@@ -13,7 +13,6 @@
               <el-option value="deepseek" label="DeepSeek" />
               <el-option value="openai" label="OpenAI" />
               <el-option value="qwen" label="通义千问" />
-              <el-option value="ollama" label="Ollama (本地)" />
             </el-select>
           </el-form-item>
         </el-col>
@@ -45,7 +44,7 @@
         </el-col>
       </el-row>
 
-      <el-form-item v-if="form.llm.provider !== 'ollama'" label="API Key">
+      <el-form-item label="API Key">
         <el-input v-model="form.llm.api_key" placeholder="sk-..." />
       </el-form-item>
 
@@ -299,7 +298,6 @@ const PROVIDER_DEFAULTS: Record<string, { base_url: string; model: string }> = {
   deepseek: { base_url: 'https://api.deepseek.com', model: 'deepseek-chat' },
   openai: { base_url: 'https://api.openai.com/v1', model: 'gpt-4o' },
   qwen: { base_url: 'https://dashscope.aliyuncs.com/compatible-mode/v1', model: 'qwen-turbo' },
-  ollama: { base_url: 'http://localhost:11434/v1', model: 'llama3' },
 }
 
 watch(() => form.llm.provider, (newProvider) => {
