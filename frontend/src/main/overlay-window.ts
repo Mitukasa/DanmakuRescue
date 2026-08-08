@@ -15,7 +15,7 @@ export function createOverlayWindow(): BrowserWindow {
     x: 100,
     y: 100,
     transparent: true,  // 透明背景
-    frame: false,  // 无边框
+    frame: true,  // 保留标题栏
     alwaysOnTop: true,
     skipTaskbar: false,
     resizable: true,
