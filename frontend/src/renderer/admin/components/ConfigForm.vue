@@ -1,5 +1,5 @@
 <template>
-  <el-form :model="form" label-width="120px" class="config-form">
+  <el-form :model="form" label-width="130px" class="config-form">
     <!-- LLM 配置 -->
     <el-card style="margin-bottom: 20px">
       <template #header>
@@ -20,13 +20,13 @@
         <el-col :span="16">
           <el-form-item>
             <template #label>
-              <div style="display: flex; align-items: center; justify-content: space-between; width: 100%">
+              <div style="display: flex; align-items: center; justify-content: space-between; width: 100%; white-space: nowrap">
                 <span>模型名称</span>
                 <el-button
                   size="small"
                   :loading="loadingModels"
                   @click="fetchModels"
-                  style="width: 120px"
+                  style="width: 120px; flex-shrink: 0"
                 >
                   {{ loadingModels ? '获取中...' : '拉取模型列表' }}
                 </el-button>
