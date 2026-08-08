@@ -23,7 +23,7 @@ export class ReplyPanel {
 
     const header = document.createElement('div')
     header.className = 'panel-header'
-    header.innerHTML = '<span class="panel-icon">🤖</span> 回复面板'
+    header.innerHTML = '回复面板'
     this.container.appendChild(header)
 
     this.listEl = document.createElement('div')
@@ -80,9 +80,9 @@ export class ReplyPanel {
     const sourceTag = document.createElement('span')
     sourceTag.className = `reply-source reply-source-${entry.result.source}`
     const sourceLabels: Record<string, string> = {
-      rag: '📚 RAG',
-      search: '🔍 搜索',
-      llm: '🧠 LLM',
+      rag: '知识库',
+      search: '搜索',
+      llm: 'AI',
     }
     sourceTag.textContent = sourceLabels[entry.result.source] || entry.result.source
 

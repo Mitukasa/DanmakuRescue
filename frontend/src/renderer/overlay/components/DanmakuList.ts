@@ -58,14 +58,27 @@ export class DanmakuList {
     checkbox.type = 'checkbox'
     checkbox.className = 'danmaku-checkbox'
     checkbox.checked = this.selectedIds.has(danmaku.id)
-    checkbox.addEventListener('change', () => {
-      if (checkbox.checked) {
+
+    // 切换选中状态的函数
+    const toggleSelect = () => {
+      const isChecked = !checkbox.checked
+      checkbox.checked = isChecked
+      if (isChecked) {
         this.selectedIds.add(danmaku.id)
       } else {
         this.selectedIds.delete(danmaku.id)
       }
-      item.classList.toggle('selected', checkbox.checked)
+      item.classList.toggle('selected', isChecked)
       this.onSelectChange?.(Array.from(this.selectedIds))
+    }
+
+    checkbox.addEventListener('change', toggleSelect)
+    // 点击整行也能勾选
+    item.addEventListener('click', (e) => {
+      // 避免重复触发（如果点击的是 checkbox 本身）
+      if (e.target !== checkbox) {
+        toggleSelect()
+      }
     })
 
     const content = document.createElement('div')
