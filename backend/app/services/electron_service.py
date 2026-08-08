@@ -26,10 +26,10 @@ def _cmd(cmd: str) -> str:
 class ElectronService:
     def __init__(self):
         self._process: subprocess.Popen | None = None
-        self._frontend_dir = os.path.join(
-            os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
-            "frontend",
-        )
+        # 从 backend/app/services/ 往上 3 级到项目根目录，然后找 frontend
+        backend_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        project_root = os.path.dirname(backend_dir)
+        self._frontend_dir = os.path.join(project_root, "frontend")
 
     @property
     def is_running(self) -> bool:
