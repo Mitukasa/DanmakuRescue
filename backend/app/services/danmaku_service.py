@@ -336,6 +336,50 @@ class DanmakuService:
         finally:
             self._running = False
 
+    # ========== 测试连接 ==========
+
+    async def test_bilibili(self, room_id: int) -> dict:
+        """测试 B站连接，返回 {success, message}"""
+        try:
+            sys_path_hack()
+            import blivedm
+        except ImportError:
+            return {"success": False, "message": "blivedm 库未找到"}
+
+        session = None
+        try:
+            session = aiohttp.ClientSession()
+            client = blivedm.BLiveClient(room_id=room_id, session=session)
+            result = await client.init_room()
+            await session.close()
+            if result:
+                return {"success": True, "message": f"B站直播间连接成功 (room_id={room_id})"}
+            else:
+                return {"success": False, "message": "B站直播间连接失败，请检查房间号是否有效"}
+        except Exception as e:
+            if session:
+                await session.close()
+            return {"success": False, "message": f"B站连接失败: {str(e)}"}
+
+    async def test_douyin(self, live_id: str) -> dict:
+        """测试抖音连接，返回 {success, message}"""
+        try:
+            from app.services.douyin_service import DouyinDanmakuService
+        except ImportError:
+            return {"success": False, "message": "抖音弹幕服务未找到"}
+
+        try:
+            service = DouyinDanmakuService()
+            service._live_id = live_id
+            service._session = aiohttp.ClientSession()
+            try:
+                room_id, ttwid = await service._fetch_room_info()
+                return {"success": True, "message": f"抖音直播间连接成功 (room_id={room_id})"}
+            finally:
+                await service._session.close()
+        except Exception as e:
+            return {"success": False, "message": f"抖音连接失败: {str(e)}"}
+
     # ========== 状态 ==========
 
     def get_status(self) -> dict:

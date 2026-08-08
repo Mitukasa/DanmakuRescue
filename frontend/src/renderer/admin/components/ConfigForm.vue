@@ -114,12 +114,24 @@
         </label>
         <div class="platform-field">
           <label class="form-label">房间号</label>
-          <input
-            v-model="form.platforms.bilibili.room_id"
-            class="form-input room-input"
-            placeholder="输入直播间号"
-            :disabled="!form.platforms.bilibili.enabled"
-          />
+          <div class="platform-input-row">
+            <input
+              v-model="form.platforms.bilibili.room_id"
+              class="form-input room-input"
+              placeholder="输入直播间号"
+              :disabled="!form.platforms.bilibili.enabled"
+            />
+            <button
+              class="btn btn-small btn-test"
+              :disabled="testingBilibili || !form.platforms.bilibili.room_id || !form.platforms.bilibili.enabled"
+              @click="handleTestBilibili"
+            >
+              {{ testingBilibili ? '测试中...' : '测试连接' }}
+            </button>
+          </div>
+          <div v-if="bilibiliTestResult" class="test-result" :class="bilibiliTestResult.success ? 'success' : 'error'">
+            {{ bilibiliTestResult.message }}
+          </div>
         </div>
       </div>
 
@@ -130,12 +142,24 @@
         </label>
         <div class="platform-field">
           <label class="form-label">直播间 ID</label>
-          <input
-            v-model="form.platforms.douyin.room_id"
-            class="form-input room-input"
-            placeholder="输入直播间 ID"
-            :disabled="!form.platforms.douyin.enabled"
-          />
+          <div class="platform-input-row">
+            <input
+              v-model="form.platforms.douyin.room_id"
+              class="form-input room-input"
+              placeholder="输入直播间 ID"
+              :disabled="!form.platforms.douyin.enabled"
+            />
+            <button
+              class="btn btn-small btn-test"
+              :disabled="testingDouyin || !form.platforms.douyin.room_id || !form.platforms.douyin.enabled"
+              @click="handleTestDouyin"
+            >
+              {{ testingDouyin ? '测试中...' : '测试连接' }}
+            </button>
+          </div>
+          <div v-if="douyinTestResult" class="test-result" :class="douyinTestResult.success ? 'success' : 'error'">
+            {{ douyinTestResult.message }}
+          </div>
         </div>
       </div>
 
@@ -146,12 +170,14 @@
         </label>
         <div class="platform-field">
           <label class="form-label">直播间 ID</label>
-          <input
-            v-model="form.platforms.wechat.room_id"
-            class="form-input room-input"
-            placeholder="输入直播间 ID"
-            :disabled="!form.platforms.wechat.enabled"
-          />
+          <div class="platform-input-row">
+            <input
+              v-model="form.platforms.wechat.room_id"
+              class="form-input room-input"
+              placeholder="输入直播间 ID"
+              :disabled="!form.platforms.wechat.enabled"
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -168,7 +194,7 @@
 
 <script setup lang="ts">
 import { inject, reactive, ref, watch } from 'vue'
-import { saveConfig, getLLMModels } from '../services/api'
+import { saveConfig, getLLMModels, testBilibili, testDouyin } from '../services/api'
 
 interface ConfigForm {
   llm: {
@@ -255,6 +281,15 @@ const models = ref<Array<{ id: string; name: string }>>([])
 const loadingModels = ref(false)
 const modelsError = ref('')
 
+// 测试连接状态
+const testingBilibili = ref(false)
+const testingDouyin = ref(false)
+const bilibiliTestResult = ref<{ success: boolean; message: string } | null>(null)
+const douyinTestResult = ref<{ success: boolean; message: string } | null>(null)
+
+let bilibiliTestTimer: ReturnType<typeof setTimeout> | null = null
+let douyinTestTimer: ReturnType<typeof setTimeout> | null = null
+
 async function fetchModels() {
   loadingModels.value = true
   modelsError.value = ''
@@ -339,6 +374,40 @@ function handleReset() {
   }
   showToast('info', '已重置为原始配置')
 }
+
+async function handleTestBilibili() {
+  testingBilibili.value = true
+  bilibiliTestResult.value = null
+  try {
+    const result = await testBilibili(Number(form.platforms.bilibili.room_id))
+    bilibiliTestResult.value = result
+    if (bilibiliTestTimer) clearTimeout(bilibiliTestTimer)
+    bilibiliTestTimer = setTimeout(() => {
+      if (bilibiliTestResult.value === result) bilibiliTestResult.value = null
+    }, 5000)
+  } catch (err: any) {
+    bilibiliTestResult.value = { success: false, message: err.message || '测试请求失败' }
+  } finally {
+    testingBilibili.value = false
+  }
+}
+
+async function handleTestDouyin() {
+  testingDouyin.value = true
+  douyinTestResult.value = null
+  try {
+    const result = await testDouyin(String(form.platforms.douyin.room_id))
+    douyinTestResult.value = result
+    if (douyinTestTimer) clearTimeout(douyinTestTimer)
+    douyinTestTimer = setTimeout(() => {
+      if (douyinTestResult.value === result) douyinTestResult.value = null
+    }, 5000)
+  } catch (err: any) {
+    douyinTestResult.value = { success: false, message: err.message || '测试请求失败' }
+  } finally {
+    testingDouyin.value = false
+  }
+}
 </script>
 
 <style scoped>
@@ -368,6 +437,55 @@ function handleReset() {
 
 .room-input {
   max-width: 200px;
+}
+
+.platform-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn-small {
+  padding: 6px 12px;
+  font-size: 12px;
+  min-width: auto;
+  white-space: nowrap;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-small:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-test {
+  background: transparent;
+  border: 1px solid #00d4aa;
+  color: #00d4aa;
+}
+
+.btn-test:hover:not(:disabled) {
+  background: #00d4aa;
+  color: #1a1a2e;
+}
+
+.test-result {
+  margin-top: 4px;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.test-result.success {
+  color: #00d4aa;
+  background: rgba(0, 212, 170, 0.1);
+}
+
+.test-result.error {
+  color: #ff6b6b;
+  background: rgba(255, 107, 107, 0.1);
 }
 
 .model-label-row {

@@ -80,6 +80,20 @@ async def start_mock(interval: float = 3.0):
     return APIResponse(success=True, message=f"模拟弹幕已启动，间隔 {interval}s")
 
 
+@router.post("/test/bilibili", response_model=APIResponse)
+async def test_bilibili(room_id: int):
+    """测试 B站直播间连接"""
+    result = await danmaku_service.test_bilibili(room_id)
+    return APIResponse(**result)
+
+
+@router.post("/test/douyin", response_model=APIResponse)
+async def test_douyin(live_id: str):
+    """测试抖音直播间连接"""
+    result = await danmaku_service.test_douyin(live_id)
+    return APIResponse(**result)
+
+
 @router.post("/stop", response_model=APIResponse)
 async def stop_all():
     """停止所有弹幕获取"""

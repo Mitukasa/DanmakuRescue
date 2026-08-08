@@ -103,3 +103,20 @@ export async function stopElectron(): Promise<{ running: boolean; message: strin
   const res = await request<{ success: boolean; data: any; message: string }>('/electron/stop', { method: 'POST' })
   return { running: res.data?.running ?? false, message: res.message }
 }
+
+// ============ 测试连接 ============
+export async function testBilibili(roomId: number): Promise<{ success: boolean; message: string }> {
+  const res = await request<{ success: boolean; data: any; message: string }>(
+    `/danmaku/test/bilibili?room_id=${roomId}`,
+    { method: 'POST' }
+  )
+  return { success: res.success, message: res.message }
+}
+
+export async function testDouyin(liveId: string): Promise<{ success: boolean; message: string }> {
+  const res = await request<{ success: boolean; data: any; message: string }>(
+    `/danmaku/test/douyin?live_id=${liveId}`,
+    { method: 'POST' }
+  )
+  return { success: res.success, message: res.message }
+}
