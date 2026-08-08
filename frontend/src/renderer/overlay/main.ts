@@ -52,21 +52,25 @@ danmakuList.setSelectChangeCallback((ids) => {
 })
 
 // ============ 按钮事件 ============
-statusBar.onGenerate(() => {
+statusBar.onGenerate(async () => {
   const selectedDanmakus = danmakuList.getSelectedDanmaus()
   if (selectedDanmakus.length === 0) return
 
-  // 发送选中弹幕到后端
-  wsClient.sendSelectDanmaku(selectedDanmakus.map(d => d.id))
-
-  // 也可以通过 HTTP POST 发送
-  fetch('http://127.0.0.1:8765/api/reply', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ danmaku_list: selectedDanmakus }),
-  }).catch(err => {
+  // 发送选中弹幕到后端生成回复
+  try {
+    const res = await fetch('http://127.0.0.1:8000/api/reply', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ danmaku_list: selectedDanmakus }),
+    })
+    const data = await res.json()
+    if (data.success) {
+      // 清除勾选状态
+      danmakuList.clearSelection()
+    }
+  } catch (err) {
     console.error('[生成回复] 请求失败:', err)
-  })
+  }
 })
 
 statusBar.onClear(() => {
