@@ -32,11 +32,19 @@
                 </el-button>
               </div>
             </template>
-            <el-select v-if="models.length > 0" v-model="form.llm.model" style="width: 100%">
+            <el-select
+              v-model="form.llm.model"
+              filterable
+              allow-create
+              default-first-option
+              placeholder="选择或输入模型名称"
+              style="width: 100%"
+            >
               <el-option v-for="m in models" :key="m.id" :value="m.id" :label="m.name || m.id" />
             </el-select>
-            <el-input v-else v-model="form.llm.model" placeholder="如 deepseek-chat" />
-            <div v-if="modelsError" style="font-size: 12px; color: #ff4757; margin-top: 4px">{{ modelsError }}</div>
+            <div style="font-size: 12px; margin-top: 4px; min-height: 18px">
+              <span v-if="modelsError" style="color: #ff4757">{{ modelsError }}</span>
+            </div>
           </el-form-item>
         </el-col>
       </el-row>
@@ -161,8 +169,10 @@
             </el-button>
           </el-col>
         </el-row>
-        <div v-if="bilibiliTestResult" :style="{ fontSize: '12px', marginTop: '4px', color: bilibiliTestResult.success ? '#00d4aa' : '#ff4757' }">
-          {{ bilibiliTestResult.message }}
+        <div style="font-size: 12px; margin-top: 4px; min-height: 18px">
+          <span v-if="bilibiliTestResult" :style="{ color: bilibiliTestResult.success ? '#00d4aa' : '#ff4757' }">
+            {{ bilibiliTestResult.message }}
+          </span>
         </div>
       </el-form-item>
 
@@ -192,8 +202,10 @@
             </el-button>
           </el-col>
         </el-row>
-        <div v-if="douyinTestResult" :style="{ fontSize: '12px', marginTop: '4px', color: douyinTestResult.success ? '#00d4aa' : '#ff4757' }">
-          {{ douyinTestResult.message }}
+        <div style="font-size: 12px; margin-top: 4px; min-height: 18px">
+          <span v-if="douyinTestResult" :style="{ color: douyinTestResult.success ? '#00d4aa' : '#ff4757' }">
+            {{ douyinTestResult.message }}
+          </span>
         </div>
       </el-form-item>
 
