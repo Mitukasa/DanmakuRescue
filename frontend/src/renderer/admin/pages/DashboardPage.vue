@@ -20,8 +20,8 @@
             <el-tag :type="electronStatus.running ? 'success' : 'danger'">
               {{ electronStatus.running ? '运行中' : '已停止' }}
             </el-tag>
-            <div v-if="electronStatus.pid" style="margin-top: 8px; font-size: 13px; color: #a0a0b8">
-              PID: {{ electronStatus.pid }}
+            <div style="margin-top: 8px; font-size: 13px; color: #a0a0b8">
+              PID: {{ electronStatus.pid || '-' }}
             </div>
           </div>
         </el-card>
