@@ -90,7 +90,16 @@ class LLMService:
                 temperature=temp,
                 max_tokens=tokens,
             )
-            content = response.choices[0].message.content or ""
+            choice = response.choices[0]
+            content = choice.message.content or ""
+
+            # 推理模型（如 deepseek-v4-flash/R1）可能把内容放在 reasoning_content 里
+            if not content.strip():
+                reasoning = getattr(choice.message, 'reasoning_content', None) or ""
+                if reasoning.strip():
+                    logger.info(f"LLM content 为空，从 reasoning_content 提取 (model={model})")
+                    content = reasoning
+
             logger.debug(f"LLM 响应 (model={model}): {content[:100]}...")
             return content.strip()
 
