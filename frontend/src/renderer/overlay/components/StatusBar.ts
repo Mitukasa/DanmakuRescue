@@ -19,13 +19,13 @@ export class StatusBar {
     const generateBtn = document.createElement('button')
     generateBtn.className = 'btn btn-primary'
     generateBtn.id = 'btn-generate'
-    generateBtn.innerHTML = '⚡ 生成回复'
+    generateBtn.innerHTML = '生成回复'
     generateBtn.disabled = true
 
     const clearBtn = document.createElement('button')
     clearBtn.className = 'btn btn-secondary'
     clearBtn.id = 'btn-clear'
-    clearBtn.innerHTML = '🗑 清除选择'
+    clearBtn.innerHTML = '清除选择'
 
     leftActions.appendChild(generateBtn)
     leftActions.appendChild(clearBtn)

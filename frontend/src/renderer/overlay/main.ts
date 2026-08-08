@@ -16,7 +16,7 @@ const statusBar = new StatusBar(
 )
 
 // ============ WebSocket 客户端 ============
-const wsClient = new WSClient('ws://127.0.0.1:8765/ws')
+const wsClient = new WSClient('ws://127.0.0.1:8000/ws')
 
 // 状态回调
 wsClient.setStatusCallback((status, message) => {

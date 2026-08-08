@@ -7,27 +7,17 @@
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <!-- 标题栏 -->
-  <div id="titlebar">
-    <div class="titlebar-left">
-      <span class="titlebar-icon">🟢</span>
-      <span class="titlebar-text">弹幕救场</span>
-    </div>
-    <div class="titlebar-controls">
-      <button class="titlebar-btn" id="btn-minimize" title="最小化">─</button>
-      <button class="titlebar-btn" id="btn-close" title="关闭">✕</button>
-    </div>
-  </div>
-
   <!-- 主内容区 -->
   <div id="main-content">
     <!-- 左侧弹幕列表 -->
     <div id="left-panel">
+      <div class="panel-header">弹幕</div>
       <div id="danmaku-list-container"></div>
     </div>
 
     <!-- 右侧回复面板 -->
     <div id="right-panel">
+      <div class="panel-header">回复</div>
       <div id="reply-panel-container"></div>
     </div>
   </div>

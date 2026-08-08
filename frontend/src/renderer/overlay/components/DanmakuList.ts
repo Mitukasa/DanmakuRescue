@@ -23,7 +23,7 @@ export class DanmakuList {
     // 标题栏
     const header = document.createElement('div')
     header.className = 'panel-header'
-    header.innerHTML = '<span class="panel-icon">💬</span> 弹幕列表'
+    header.innerHTML = '弹幕列表'
     this.container.appendChild(header)
 
     // 列表容器
@@ -128,12 +128,13 @@ export class DanmakuList {
 
   private getPlatformIcon(platform: string): string {
     const icons: Record<string, string> = {
-      bilibili: '🅱',
-      douyin: '🎵',
-      kuaishou: '⚡',
-      huya: '🐯',
-      douyu: '🐟',
+      bilibili: 'B',
+      douyin: '抖',
+      kuaishou: '快',
+      huya: '虎',
+      douyu: '斗',
+      wechat: '微',
     }
-    return icons[platform] || '💬'
+    return icons[platform] || ''
   }
 }
