@@ -19,7 +19,7 @@
 
     <el-menu-item index="/knowledge">
       <el-icon><Document /></el-icon>
-      <span>知识库管理</span>
+      <span>知识库（测试）</span>
     </el-menu-item>
 
     <el-menu-item index="/config">

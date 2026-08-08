@@ -1,7 +1,7 @@
 <template>
   <div class="page">
     <div class="page-header">
-      <h1 class="page-title">知识库管理</h1>
+      <h1 class="page-title">知识库管理（测试）</h1>
       <button class="btn btn-primary" @click="showUpload = true">+ 上传文档</button>
     </div>
 

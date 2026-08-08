@@ -177,10 +177,10 @@
       </el-form-item>
 
       <!-- 抖音 -->
-      <el-form-item label="抖音">
+      <el-form-item label="抖音（测试）">
         <template #label>
           <div style="display: flex; align-items: center; gap: 8px">
-            <el-checkbox v-model="form.platforms.douyin.enabled">抖音</el-checkbox>
+            <el-checkbox v-model="form.platforms.douyin.enabled">抖音（测试）</el-checkbox>
           </div>
         </template>
         <el-row :gutter="10" align="middle">
@@ -210,10 +210,10 @@
       </el-form-item>
 
       <!-- 视频号 -->
-      <el-form-item label="视频号">
+      <el-form-item label="视频号（测试）">
         <template #label>
           <div style="display: flex; align-items: center; gap: 8px">
-            <el-checkbox v-model="form.platforms.wechat.enabled">视频号</el-checkbox>
+            <el-checkbox v-model="form.platforms.wechat.enabled">视频号（测试）</el-checkbox>
           </div>
         </template>
         <el-input
