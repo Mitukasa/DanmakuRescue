@@ -18,30 +18,26 @@
           </el-form-item>
         </el-col>
         <el-col :span="16">
-          <el-form-item>
-            <template #label>
-              <div style="display: flex; align-items: center; justify-content: space-between; width: 100%; white-space: nowrap; padding-right: 8px">
-                <span style="flex-shrink: 0">模型名称</span>
-                <el-button
-                  size="small"
-                  :loading="loadingModels"
-                  @click="fetchModels"
-                  style="width: 120px; flex-shrink: 0; margin-left: 12px"
-                >
-                  {{ loadingModels ? '获取中...' : '拉取模型列表' }}
-                </el-button>
-              </div>
-            </template>
-            <el-select
-              v-model="form.llm.model"
-              filterable
-              allow-create
-              default-first-option
-              placeholder="选择或输入模型名称"
-              style="width: 100%"
-            >
-              <el-option v-for="m in models" :key="m.id" :value="m.id" :label="m.name || m.id" />
-            </el-select>
+          <el-form-item label="模型名称">
+            <div style="display: flex; gap: 12px; align-items: center">
+              <el-select
+                v-model="form.llm.model"
+                filterable
+                allow-create
+                default-first-option
+                placeholder="选择或输入模型名称"
+                style="flex: 1"
+              >
+                <el-option v-for="m in models" :key="m.id" :value="m.id" :label="m.name || m.id" />
+              </el-select>
+              <el-button
+                :loading="loadingModels"
+                @click="fetchModels"
+                style="width: 140px; flex-shrink: 0"
+              >
+                {{ loadingModels ? '获取中...' : '拉取模型列表' }}
+              </el-button>
+            </div>
             <div style="font-size: 12px; margin-top: 4px; min-height: 18px">
               <span v-if="modelsError" style="color: #ff4757">{{ modelsError }}</span>
             </div>
