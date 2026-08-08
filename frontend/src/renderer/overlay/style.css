@@ -154,7 +154,9 @@ body {
 .danmaku-list {
   display: flex;
   flex-direction: column;
-  height: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .danmaku-items {
@@ -258,10 +260,21 @@ body {
 }
 
 /* ========== 回复面板 ========== */
+#reply-panel-container,
+#danmaku-list-container {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
 .reply-panel {
   display: flex;
   flex-direction: column;
-  height: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .reply-items {
