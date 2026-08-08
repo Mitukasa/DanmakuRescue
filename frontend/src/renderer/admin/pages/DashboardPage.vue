@@ -85,8 +85,8 @@
               启动悬浮窗
             </el-button>
           </div>
-          <div v-if="message" style="text-align: center; font-size: 14px; color: #a0a0b8; min-height: 20px">
-            {{ message }}
+          <div style="text-align: center; font-size: 14px; color: #a0a0b8; height: 44px; display: flex; align-items: center; justify-content: center">
+            {{ message || '' }}
           </div>
         </el-card>
       </el-col>
