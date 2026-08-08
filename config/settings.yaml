@@ -1,0 +1,67 @@
+# 弹幕救场配置文件
+
+# LLM 配置
+llm:
+  provider: "deepseek"           # deepseek / openai / qwen / ollama
+  api_key: ""                    # API Key
+  model: "deepseek-chat"         # 模型名称
+  base_url: "https://api.deepseek.com"  # API 地址
+  temperature: 0.3               # 温度，越低越精确
+  max_tokens: 100                # 回复最大字数
+
+# 意图识别
+intent:
+  enabled: true
+  prompt: |
+    你是一个意图分类器。根据用户的问题判断属于哪类：
+    1. PRODUCT - 关于某个具体产品的问题
+    2. GENERAL - 通用知识问题
+    3. CHITCHAT - 闲聊/打招呼/无意义
+
+    用户问题：{question}
+
+    返回JSON：{{"intent": "PRODUCT|GENERAL|CHITCHAT", "product_name": "产品名"}}
+
+# RAG 配置
+rag:
+  enabled: true
+  chunk_size: 500                # 文档分段大小（字符）
+  chunk_overlap: 50              # 分段重叠
+  top_k: 3                       # 检索返回条数
+  embedding_model: "text-embedding-v3"  # 向量模型
+
+# 联网搜索
+search:
+  enabled: true
+  engine: "duckduckgo"           # duckduckgo / serpapi / bocha
+  max_results: 5                 # 搜索结果数
+  api_key: ""                    # SerpAPI 等需要 key
+
+# 回复风格
+reply:
+  max_length: 50                 # 最大字数
+  style: "口语化"                # 口语化 / 专业 / 幽默
+  prompt: |
+    你是直播助手。根据弹幕和参考资料生成回复。
+    要求：精确、简短（{max_length}字内）、口语化。
+    不要说"根据搜索结果"之类的话。
+
+    【弹幕】{danmaku}
+    【参考资料】{context}
+
+# 弹幕平台
+platforms:
+  bilibili:
+    enabled: true
+    room_id: 0                   # B站直播间号
+  # 更多平台后续添加
+
+# WebSocket
+websocket:
+  host: "127.0.0.1"
+  port: 8765
+
+# 后端服务
+server:
+  host: "127.0.0.1"
+  port: 8000

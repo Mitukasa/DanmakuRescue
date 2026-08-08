@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+*.db
+
+# Node
+node_modules/
+
+# 数据
+data/chroma_db/
+
+# 环境
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 构建产物
+frontend/dist/

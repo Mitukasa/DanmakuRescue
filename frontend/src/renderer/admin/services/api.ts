@@ -1,0 +1,77 @@
+import type { AppConfig, KnowledgeDoc, ReplyResult } from '../../../../../shared/types'
+
+const API_BASE = 'http://127.0.0.1:8000/api'
+
+// ============ 通用请求封装 ============
+async function request<T>(url: string, options?: RequestInit): Promise<T> {
+  const res = await fetch(`${API_BASE}${url}`, {
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
+  })
+  if (!res.ok) {
+    const msg = await res.text().catch(() => res.statusText)
+    throw new Error(`请求失败 (${res.status}): ${msg}`)
+  }
+  return res.json()
+}
+
+// ============ 知识库 ============
+export async function getKnowledgeDocs(): Promise<{ docs: KnowledgeDoc[] }> {
+  return request('/knowledge')
+}
+
+export function uploadDocument(file: File, onProgress?: (percent: number) => void): Promise<{ ok: boolean; doc?: KnowledgeDoc }> {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest()
+    xhr.open('POST', `${API_BASE}/knowledge/upload`)
+
+    xhr.upload.addEventListener('progress', (e) => {
+      if (e.lengthComputable && onProgress) {
+        onProgress(Math.round((e.loaded / e.total) * 100))
+      }
+    })
+
+    xhr.addEventListener('load', () => {
+      if (xhr.status >= 200 && xhr.status < 300) {
+        try {
+          resolve(JSON.parse(xhr.responseText))
+        } catch {
+          resolve({ ok: true })
+        }
+      } else {
+        reject(new Error(`上传失败 (${xhr.status})`))
+      }
+    })
+
+    xhr.addEventListener('error', () => reject(new Error('上传失败：网络错误')))
+    xhr.addEventListener('abort', () => reject(new Error('上传已取消')))
+
+    const formData = new FormData()
+    formData.append('file', file)
+    xhr.send(formData)
+  })
+}
+
+export async function deleteDocument(id: string): Promise<{ ok: boolean }> {
+  return request(`/knowledge/${id}`, { method: 'DELETE' })
+}
+
+// ============ 配置 ============
+export async function getConfig(): Promise<AppConfig> {
+  return request('/config')
+}
+
+export async function saveConfig(config: Partial<AppConfig>): Promise<AppConfig> {
+  return request('/config', {
+    method: 'PUT',
+    body: JSON.stringify(config),
+  })
+}
+
+// ============ 历史记录 ============
+export async function getHistory(): Promise<{ items: ReplyResult[] }> {
+  return request('/history')
+}

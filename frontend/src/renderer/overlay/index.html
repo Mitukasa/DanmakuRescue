@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>弹幕救场</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- 标题栏 -->
+  <div id="titlebar">
+    <div class="titlebar-left">
+      <span class="titlebar-icon">🟢</span>
+      <span class="titlebar-text">弹幕救场</span>
+    </div>
+    <div class="titlebar-controls">
+      <button class="titlebar-btn" id="btn-minimize" title="最小化">─</button>
+      <button class="titlebar-btn" id="btn-close" title="关闭">✕</button>
+    </div>
+  </div>
+
+  <!-- 主内容区 -->
+  <div id="main-content">
+    <!-- 左侧弹幕列表 -->
+    <div id="left-panel">
+      <div id="danmaku-list-container"></div>
+    </div>
+
+    <!-- 右侧回复面板 -->
+    <div id="right-panel">
+      <div id="reply-panel-container"></div>
+    </div>
+  </div>
+
+  <!-- 底部状态栏 -->
+  <div id="status-bar-container"></div>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
