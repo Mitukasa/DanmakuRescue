@@ -1,13 +1,13 @@
 <template>
   <nav class="sidebar">
     <div class="sidebar-header">
-      <span class="logo">💬</span>
+      <span class="logo">弹</span>
       <span class="title">弹幕救场</span>
     </div>
     <ul class="nav-list">
       <li v-for="item in navItems" :key="item.path">
         <router-link :to="item.path" :class="['nav-item', { active: route.path === item.path }]">
-          <span class="nav-icon">{{ item.icon }}</span>
+          <span class="nav-dot" :class="'dot-' + item.dotColor"></span>
           <span class="nav-label">{{ item.label }}</span>
         </router-link>
       </li>
@@ -24,10 +24,10 @@ import { useRoute } from 'vue-router'
 const route = useRoute()
 
 const navItems = [
-  { path: '/dashboard', icon: '📊', label: '控制台' },
-  { path: '/knowledge', icon: '📚', label: '知识库管理' },
-  { path: '/config', icon: '⚙️', label: '系统配置' },
-  { path: '/history', icon: '📋', label: '历史记录' },
+  { path: '/dashboard', dotColor: 'blue', label: '控制台' },
+  { path: '/knowledge', dotColor: 'green', label: '知识库管理' },
+  { path: '/config', dotColor: 'orange', label: '系统配置' },
+  { path: '/history', dotColor: 'purple', label: '历史记录' },
 ]
 </script>
 
@@ -51,7 +51,16 @@ const navItems = [
 }
 
 .logo {
-  font-size: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--bg-primary);
+  font-size: 16px;
+  font-weight: 700;
 }
 
 .title {
@@ -90,11 +99,19 @@ const navItems = [
   font-weight: 600;
 }
 
-.nav-icon {
-  font-size: 16px;
-  width: 20px;
-  text-align: center;
+.nav-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+  flex-shrink: 0;
 }
+
+.dot-blue { background: #6482ff; }
+.dot-green { background: #00d4aa; }
+.dot-orange { background: #ffaa00; }
+.dot-purple { background: #b480ff; }
 
 .sidebar-footer {
   padding: 12px 16px;

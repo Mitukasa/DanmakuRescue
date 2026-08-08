@@ -1,7 +1,7 @@
 <template>
   <div class="page">
     <div class="page-header">
-      <h1 class="page-title">📚 知识库管理</h1>
+      <h1 class="page-title">知识库管理</h1>
       <button class="btn btn-primary" @click="showUpload = true">+ 上传文档</button>
     </div>
 
@@ -14,7 +14,7 @@
     <!-- 文档列表 -->
     <div v-else class="card">
       <div v-if="docs.length === 0" class="empty-state">
-        <div class="icon">📂</div>
+        <div class="icon-placeholder"></div>
         <div>暂无文档，点击「上传文档」开始添加知识库内容</div>
       </div>
 
@@ -146,13 +146,13 @@ function formatTime(iso: string): string {
 
 function getFileIcon(type: string): string {
   const icons: Record<string, string> = {
-    pdf: '📕',
-    txt: '📄',
-    docx: '📘',
-    doc: '📘',
-    xlsx: '📗',
+    pdf: 'PDF',
+    txt: 'TXT',
+    docx: 'DOC',
+    doc: 'DOC',
+    xlsx: 'XLS',
   }
-  return icons[type] || '📄'
+  return icons[type] || 'FILE'
 }
 
 onMounted(refreshDocs)

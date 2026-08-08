@@ -1,14 +1,14 @@
 <template>
   <div class="dashboard-page">
     <div class="page-header">
-      <h1>📊 控制台</h1>
+      <h1>控制台</h1>
     </div>
 
     <!-- 状态卡片 -->
     <div class="status-cards">
       <div class="status-card">
         <div class="card-header">
-          <span class="card-icon">🎯</span>
+          <span class="card-icon"></span>
           <span class="card-title">悬浮窗状态</span>
         </div>
         <div class="card-body">
@@ -24,7 +24,7 @@
 
       <div class="status-card">
         <div class="card-header">
-          <span class="card-icon">⚙️</span>
+          <span class="card-icon icon-backend"></span>
           <span class="card-title">后端服务</span>
         </div>
         <div class="card-body">
@@ -38,7 +38,7 @@
 
       <div class="status-card">
         <div class="card-header">
-          <span class="card-icon">💬</span>
+          <span class="card-icon icon-danmaku"></span>
           <span class="card-title">弹幕服务</span>
         </div>
         <div class="card-body">
@@ -54,7 +54,7 @@
     <!-- 悬浮窗控制 -->
     <div class="control-section">
       <div class="control-card">
-        <h2>🟢 悬浮窗控制</h2>
+        <h2>悬浮窗控制</h2>
         <div class="control-button-wrapper">
           <button
             v-if="electronStatus.running"
@@ -209,7 +209,29 @@ onUnmounted(() => {
 }
 
 .card-icon {
-  font-size: 24px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-icon::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.card-icon.icon-backend::after {
+  background: #ffaa00;
+}
+
+.card-icon.icon-danmaku::after {
+  background: #6482ff;
 }
 
 .card-title {
@@ -298,8 +320,9 @@ onUnmounted(() => {
   border: none;
   border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: all 0.2s ease;
-  min-width: 200px;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  min-width: 220px;
+  height: 56px;
   display: inline-flex;
   align-items: center;
   justify-content: center;

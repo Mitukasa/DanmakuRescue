@@ -1,9 +1,9 @@
 <template>
   <div class="page">
     <div class="page-header">
-      <h1 class="page-title">📋 历史回复记录</h1>
+      <h1 class="page-title">历史回复记录</h1>
       <button class="btn btn-secondary" :disabled="loading" @click="loadHistory">
-        {{ loading ? '刷新中...' : '🔄 刷新' }}
+        {{ loading ? '刷新中...' : '刷新' }}
       </button>
     </div>
 
@@ -16,7 +16,7 @@
     <!-- 空状态 -->
     <div v-else-if="items.length === 0" class="card">
       <div class="empty-state">
-        <div class="icon">📭</div>
+        <div class="icon-placeholder"></div>
         <div>暂无历史记录</div>
       </div>
     </div>

@@ -1,6 +1,6 @@
 <template>
   <div class="page">
-    <h1 class="page-title">⚙️ 系统配置</h1>
+    <h1 class="page-title">系统配置</h1>
 
     <!-- Loading -->
     <div v-if="loading" class="loading-center">

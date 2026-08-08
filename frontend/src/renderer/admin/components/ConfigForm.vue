@@ -23,7 +23,7 @@
               @click="fetchModels"
               type="button"
             >
-              {{ loadingModels ? '获取中...' : '🔄 拉取模型列表' }}
+              {{ loadingModels ? '获取中...' : '拉取模型列表' }}
             </button>
           </div>
           <select v-if="models.length > 0" v-model="form.llm.model" class="form-select">

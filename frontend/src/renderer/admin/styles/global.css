@@ -65,8 +65,10 @@ html, body {
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   white-space: nowrap;
+  min-width: 80px;
+  justify-content: center;
 }
 
 .btn:disabled {
@@ -98,6 +100,7 @@ html, body {
   border: 1px solid var(--danger);
   padding: 4px 10px;
   font-size: 12px;
+  min-width: 60px;
 }
 .btn-danger:hover:not(:disabled) {
   background: var(--danger);
@@ -296,8 +299,13 @@ tbody tr:hover {
   gap: 12px;
 }
 
-.empty-state .icon {
-  font-size: 48px;
+.empty-state .icon,
+.empty-state .icon-placeholder {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--bg-tertiary);
+  border: 2px dashed var(--text-muted);
   opacity: 0.5;
 }
 
@@ -366,6 +374,14 @@ tbody tr:hover {
 @keyframes scaleIn {
   from { transform: scale(0.95); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
+}
+
+/* ============ 状态指示器 ============ */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
 /* ============ 响应式 ============ */
