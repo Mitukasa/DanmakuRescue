@@ -23,6 +23,9 @@ router = APIRouter(prefix="/api/danmaku", tags=["弹幕"])
 class StartBilibiliRequest(BaseModel):
     room_id: int
 
+class StartDouyinRequest(BaseModel):
+    live_id: str
+
 class StartBarrageGrabRequest(BaseModel):
     ws_url: str = "ws://127.0.0.1:8888"
 
@@ -49,6 +52,15 @@ async def start_bilibili(req: StartBilibiliRequest):
     if ok:
         return APIResponse(success=True, message=f"B站弹幕已连接: room_id={req.room_id}")
     return APIResponse(success=False, message="B站连接失败，请检查房间号")
+
+
+@router.post("/douyin/start", response_model=APIResponse)
+async def start_douyin(req: StartDouyinRequest):
+    """连接抖音直播间弹幕"""
+    ok = await danmaku_service.start_douyin(req.live_id)
+    if ok:
+        return APIResponse(success=True, message=f"抖音弹幕已连接: live_id={req.live_id}")
+    return APIResponse(success=False, message="抖音连接失败，请检查直播间ID")
 
 
 @router.post("/barrage_grab/start", response_model=APIResponse)

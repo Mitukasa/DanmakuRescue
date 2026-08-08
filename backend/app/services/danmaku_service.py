@@ -1,5 +1,5 @@
 """
-弹幕获取服务 - 支持 B站(blivedm) + BarrageGrab(多平台) + 模拟弹幕
+弹幕获取服务 - 支持 B站(blivedm) + 抖音直连 + BarrageGrab(多平台) + 模拟弹幕
 """
 
 from __future__ import annotations
@@ -8,6 +8,8 @@ import asyncio
 import json
 import logging
 import random
+import sys
+import os
 import time
 import uuid
 from typing import Any, Callable, Coroutine, Optional
@@ -18,6 +20,12 @@ from app.config import get_platforms_config, get_config
 from app.models.schemas import Danmaku, DanmakuType
 
 logger = logging.getLogger("danmaku_rescue.danmaku_service")
+
+
+# 确保 vendor 目录在 Python 路径中
+_vendor_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "vendor")
+if _vendor_dir not in sys.path:
+    sys.path.insert(0, _vendor_dir)
 
 
 # === 模拟弹幕样本（测试用）===
@@ -38,7 +46,8 @@ class DanmakuService:
 
     支持：
     - B站：通过 blivedm 库直连
-    - 抖音/快手/视频号/等：通过 BarrageGrab WebSocket
+    - 抖音：通过 protobuf 协议直连
+    - BarrageGrab（快手/视频号等）：通过 WebSocket
     - 模拟弹幕：开发测试用
     """
 
@@ -50,6 +59,9 @@ class DanmakuService:
         # B站 blivedm
         self._blive_client: Optional[Any] = None
         self._blive_session: Optional[aiohttp.ClientSession] = None
+
+        # 抖音直连
+        self._douyin_service: Optional[Any] = None
 
         # BarrageGrab WebSocket
         self._bg_ws: Optional[aiohttp.ClientWebSocketResponse] = None
@@ -84,7 +96,13 @@ class DanmakuService:
             ok = await self.start_bilibili(int(bili["room_id"]))
             results["bilibili"] = "connected" if ok else "failed"
 
-        # BarrageGrab（抖音/快手/视频号等）
+        # 抖音
+        douyin = cfg.get("douyin", {})
+        if douyin.get("enabled") and douyin.get("room_id"):
+            ok = await self.start_douyin(str(douyin["room_id"]))
+            results["douyin"] = "connected" if ok else "failed"
+
+        # BarrageGrab（快手/视频号等）
         bg_cfg = cfg.get("barrage_grab", {})
         if bg_cfg.get("enabled"):
             ws_url = bg_cfg.get("ws_url", "ws://127.0.0.1:8888")
@@ -123,6 +141,14 @@ class DanmakuService:
         if self._blive_session:
             await self._blive_session.close()
             self._blive_session = None
+
+        # 停止抖音
+        if self._douyin_service:
+            try:
+                await self._douyin_service.stop()
+            except Exception as e:
+                logger.debug(f"关闭抖音服务: {e}")
+            self._douyin_service = None
 
         # 停止 BarrageGrab
         if self._bg_ws:
@@ -171,6 +197,28 @@ class DanmakuService:
 
         except Exception as e:
             logger.error(f"B站连接失败: {e}")
+            return False
+
+    # ========== 抖音 (protobuf 直连) ==========
+
+    async def start_douyin(self, live_id: str) -> bool:
+        """连接抖音直播间弹幕"""
+        try:
+            from app.services.douyin_service import DouyinDanmakuService
+        except ImportError as e:
+            logger.error(f"抖音弹幕服务导入失败: {e}")
+            return False
+
+        try:
+            self._douyin_service = DouyinDanmakuService()
+            self._douyin_service.set_callback(self._emit)
+            ok = await self._douyin_service.start(live_id)
+            if ok:
+                self._running = True
+                logger.info(f"抖音弹幕已连接: live_id={live_id}")
+            return ok
+        except Exception as e:
+            logger.error(f"抖音连接失败: {e}")
             return False
 
     # ========== BarrageGrab (多平台 WebSocket) ==========
@@ -294,6 +342,7 @@ class DanmakuService:
         status = {
             "running": self._running,
             "bilibili": self._blive_client is not None and self._blive_client.is_running,
+            "douyin": self._douyin_service is not None and self._douyin_service.running,
             "barrage_grab": self._bg_ws is not None and not self._bg_ws.closed,
             "mock": self._mock_task is not None and not self._mock_task.done(),
         }
