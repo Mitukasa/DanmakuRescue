@@ -11,7 +11,7 @@ from typing import AsyncGenerator
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.config import load_config, get_server_config, get_config, update_config
+from app.config import load_config, get_server_config, get_config, update_config, get_platforms_config
 from app.models.schemas import APIResponse, AppConfig
 from app.routers.ws import register_danmaku_callback
 from app.services.llm_service import llm_service
@@ -49,9 +49,16 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     # 注册弹幕回调（弹幕 → WebSocket 广播）
     register_danmaku_callback()
 
-    # 启动模拟弹幕（开发模式）
+    # 启动时自动连接已配置的弹幕平台
     from app.services.danmaku_service import danmaku_service
-    # 默认不自动启动模拟弹幕，需要手动调用 /api/danmaku/mock/start
+    platforms_cfg = get_platforms_config()
+    has_enabled = any(
+        p.get("enabled") and p.get("room_id")
+        for p in [platforms_cfg.get("bilibili", {}), platforms_cfg.get("douyin", {})]
+    )
+    if has_enabled:
+        results = await danmaku_service.start_all()
+        logger.info(f"自动启动弹幕服务: {results}")
 
     server_cfg = get_server_config()
     host = server_cfg.get("host", "127.0.0.1")

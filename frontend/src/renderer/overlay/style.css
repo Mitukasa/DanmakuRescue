@@ -217,6 +217,11 @@ body {
   accent-color: var(--accent-blue);
   cursor: pointer;
   flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+  pointer-events: auto;
+  width: 16px;
+  height: 16px;
 }
 
 .danmaku-content {
