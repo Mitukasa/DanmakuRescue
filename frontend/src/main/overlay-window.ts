@@ -14,17 +14,16 @@ export function createOverlayWindow(): BrowserWindow {
     height: Math.min(600, screenH - 100),
     x: 100,
     y: 100,
-    transparent: true,  // 透明背景
-    frame: true,  // 保留标题栏
+    transparent: false,
+    frame: true,
     alwaysOnTop: true,
     skipTaskbar: false,
     resizable: true,
-    hasShadow: false,
+    hasShadow: true,
     minimizable: true,
     maximizable: false,
     fullscreenable: false,
-    backgroundMaterial: 'acrylic',  // Windows 亚克力半透明效果
-    backgroundColor: '#00000000',  // 完全透明
+    backgroundColor: '#1a1a2e',
     webPreferences: {
       preload: join(__dirname, 'preload.js'),
       contextIsolation: true,

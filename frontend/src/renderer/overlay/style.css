@@ -6,9 +6,9 @@
 }
 
 :root {
-  --bg-primary: rgba(20, 20, 30, 0.75);  /* 更透明 */
-  --bg-secondary: rgba(30, 30, 45, 0.80);
-  --bg-hover: rgba(60, 60, 90, 0.4);
+  --bg-primary: #1a1a2e;  /* 实心深色背景 */
+  --bg-secondary: #252540;
+  --bg-hover: rgba(60, 60, 90, 0.5);
   --bg-selected: rgba(80, 130, 200, 0.25);
   --border-color: rgba(255, 255, 255, 0.08);
   --border-active: rgba(100, 160, 255, 0.4);
@@ -20,8 +20,8 @@
   --accent-purple: #b08cff;
   --danger: #ff6b6b;
   --font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
-  --radius: 8px;
-  --radius-sm: 5px;
+  --radius: 0px;  /* 去掉圆角 */
+  --radius-sm: 0px;
 }
 
 html, body {
@@ -39,8 +39,7 @@ html, body {
 body {
   display: flex;
   flex-direction: column;
-  background: transparent;  /* 整体透明 */
-  border-radius: var(--radius);
+  background: var(--bg-primary);
 }
 
 /* ========== 标题栏 ========== */
@@ -119,8 +118,6 @@ body {
   display: flex;
   flex-direction: column;
   border-right: 1px solid var(--border-color);
-  background: var(--bg-primary);  /* 面板有背景 */
-  backdrop-filter: blur(16px) saturate(1.5);
 }
 
 #right-panel {
@@ -128,8 +125,6 @@ body {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  background: var(--bg-primary);  /* 面板有背景 */
-  backdrop-filter: blur(16px) saturate(1.5);
 }
 
 /* ========== 面板通用 ========== */
