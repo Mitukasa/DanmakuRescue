@@ -118,9 +118,15 @@ async def _process_single_danmaku(danmaku: Danmaku) -> ReplyResult:
     reply_cfg = get_reply_config()
     max_length = reply_cfg.get("max_length", 50)
     style = reply_cfg.get("style", "自然")
+    custom_prompt = reply_cfg.get("custom_prompt", "")
 
     # 构建 system prompt
-    system_prompt = f"""你是一个直播助手，帮主播快速回答观众弹幕。
+    if style == "自定义" and custom_prompt:
+        # 使用用户自定义的提示词
+        system_prompt = f"{custom_prompt}\n\n要求：回复简短，{max_length}字以内。"
+    else:
+        # 使用预设风格
+        system_prompt = f"""你是一个直播助手，帮主播快速回答观众弹幕。
 要求：
 - 简短直接，{max_length}字以内
 - 风格：{style}

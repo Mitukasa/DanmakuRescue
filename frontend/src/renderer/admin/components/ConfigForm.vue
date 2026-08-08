@@ -83,10 +83,25 @@
               <el-option value="幽默" label="幽默" />
               <el-option value="热情" label="热情" />
               <el-option value="简洁" label="简洁" />
+              <el-option value="自定义" label="自定义" />
             </el-select>
           </el-form-item>
         </el-col>
       </el-row>
+
+      <!-- 自定义提示词 -->
+      <el-form-item v-if="form.reply.style === '自定义'" label="自定义提示词">
+        <el-input
+          v-model="form.reply.custom_prompt"
+          type="textarea"
+          :rows="4"
+          placeholder="输入自定义回复提示词，例如：你是一个技术直播主播，用专业的术语回答观众的技术问题，语气冷静客观。"
+          style="width: 100%"
+        />
+        <div style="font-size: 12px; color: #888; margin-top: 4px">
+          提示词会作为 system prompt 指导 AI 生成回复风格
+        </div>
+      </el-form-item>
     </el-card>
 
     <!-- 搜索配置 -->
@@ -228,6 +243,7 @@ interface ConfigForm {
   reply: {
     max_length: number
     style: string
+    custom_prompt?: string
   }
   search: {
     enabled: boolean
@@ -250,7 +266,7 @@ const emit = defineEmits<{
 
 const form = reactive<ConfigForm>({
   llm: { provider: 'deepseek', model: 'deepseek-chat', api_key: '', base_url: '', temperature: 0.3, max_tokens: 256 },
-  reply: { max_length: 50, style: '自然' },
+  reply: { max_length: 50, style: '自然', custom_prompt: '' },
   search: { enabled: true, engine: 'duckduckgo' },
   platforms: {
     bilibili: { enabled: false, room_id: 0 },
@@ -350,6 +366,7 @@ async function handleSave() {
       saveConfig('reply', {
         max_length: form.reply.max_length,
         style: form.reply.style,
+        custom_prompt: form.reply.custom_prompt || '',
       }),
       saveConfig('search', {
         enabled: form.search.enabled,
