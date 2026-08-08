@@ -96,14 +96,16 @@ class RAGService:
     def _get_embedding_function(self) -> Callable[[list[str]], list[list[float]]]:
         """获取 Embedding 函数"""
         if self._embedding_function is None:
-            # 使用 ChromaDB 默认的 Embedding（all-MiniLM-L6-v2）
-            # 中文场景可以替换为更好的模型
             try:
-                from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
-                self._embedding_function = DefaultEmbeddingFunction()
+                # 使用 sentence-transformers，但强制使用 CPU，不占用 GPU
+                from chromadb.utils.embedding_functions import SentenceTransformerEmbeddingFunction
+                self._embedding_function = SentenceTransformerEmbeddingFunction(
+                    model_name="all-MiniLM-L6-v2",
+                    device="cpu"  # 强制使用 CPU，避免和 Ollama 争抢 GPU
+                )
             except ImportError:
                 # 回退到简单的 hash embedding（仅用于测试）
-                logger.warning("无法加载默认 Embedding 函数，使用 hash 回退")
+                logger.warning("无法加载 Embedding 函数，使用 hash 回退")
                 self._embedding_function = self._hash_embedding
         return self._embedding_function
 

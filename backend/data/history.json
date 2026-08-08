@@ -223,5 +223,68 @@
     "source": "llm",
     "context": "（闲聊，无需额外知识）",
     "created_at": "2026-08-08T09:19:33.863897+00:00"
+  },
+  {
+    "danmaku_id": "d8031aec",
+    "danmaku_content": "测试",
+    "reply": "",
+    "intent": "GENERAL",
+    "source": "search",
+    "context": "（无搜索结果）",
+    "created_at": "2026-08-08T11:40:19.328350+00:00"
+  },
+  {
+    "danmaku_id": "d8031aec",
+    "danmaku_content": "测试",
+    "reply": "",
+    "intent": "GENERAL",
+    "source": "search",
+    "context": "（无搜索结果）",
+    "created_at": "2026-08-08T11:40:52.672552+00:00"
+  },
+  {
+    "danmaku_id": "d8031aec",
+    "danmaku_content": "测试",
+    "reply": "",
+    "intent": "GENERAL",
+    "source": "search",
+    "context": "（无搜索结果）",
+    "created_at": "2026-08-08T11:41:08.227053+00:00"
+  },
+  {
+    "danmaku_id": "349703d9",
+    "danmaku_content": "测试",
+    "reply": "",
+    "intent": "GENERAL",
+    "source": "search",
+    "context": "（无搜索结果）",
+    "created_at": "2026-08-08T11:41:23.673199+00:00"
+  },
+  {
+    "danmaku_id": "349703d9",
+    "danmaku_content": "测试",
+    "reply": "",
+    "intent": "GENERAL",
+    "source": "search",
+    "context": "（无搜索结果）",
+    "created_at": "2026-08-08T11:42:09.979395+00:00"
+  },
+  {
+    "danmaku_id": "d8031aec",
+    "danmaku_content": "测试",
+    "reply": "",
+    "intent": "GENERAL",
+    "source": "search",
+    "context": "（无搜索结果）",
+    "created_at": "2026-08-08T11:42:25.441497+00:00"
+  },
+  {
+    "danmaku_id": "d8031aec",
+    "danmaku_content": "测试",
+    "reply": "（回复生成失败: 无法连接 LLM 服务: Connection error.）",
+    "intent": "CHITCHAT",
+    "source": "llm",
+    "context": "（闲聊，无需额外知识）",
+    "created_at": "2026-08-08T11:42:34.562348+00:00"
   }
 ]
