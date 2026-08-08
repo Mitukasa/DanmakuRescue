@@ -12,8 +12,10 @@
     "electron:build": "vite build && electron-builder"
   },
   "dependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
     "@vitejs/plugin-vue": "^6.0.8",
     "electron-updater": "^6.1.7",
+    "element-plus": "^2.14.4",
     "vue": "^3.5.41",
     "vue-router": "^4.6.4"
   },

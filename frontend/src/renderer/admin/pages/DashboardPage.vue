@@ -1,104 +1,122 @@
 <template>
   <div class="dashboard-page">
-    <div class="page-header">
-      <h1>控制台</h1>
-    </div>
+    <el-row justify="space-between" align="middle" style="margin-bottom: 32px">
+      <el-col :span="12">
+        <h1 style="font-size: 28px; font-weight: 700; margin: 0">控制台</h1>
+      </el-col>
+    </el-row>
 
     <!-- 状态卡片 -->
-    <div class="status-cards">
-      <div class="status-card">
-        <div class="card-header">
-          <span class="card-icon"></span>
-          <span class="card-title">悬浮窗状态</span>
-        </div>
-        <div class="card-body">
-          <div class="status-indicator" :class="{ running: electronStatus.running }">
-            <span class="status-dot"></span>
-            <span class="status-text">{{ electronStatus.running ? '运行中' : '已停止' }}</span>
+    <el-row :gutter="20" style="margin-bottom: 32px">
+      <el-col :span="8">
+        <el-card shadow="hover">
+          <template #header>
+            <div style="display: flex; align-items: center; gap: 10px">
+              <el-icon style="font-size: 20px"><Monitor /></el-icon>
+              <span style="font-size: 14px; font-weight: 600">悬浮窗状态</span>
+            </div>
+          </template>
+          <div>
+            <el-tag :type="electronStatus.running ? 'success' : 'danger'">
+              {{ electronStatus.running ? '运行中' : '已停止' }}
+            </el-tag>
+            <div v-if="electronStatus.pid" style="margin-top: 8px; font-size: 13px; color: #a0a0b8">
+              PID: {{ electronStatus.pid }}
+            </div>
           </div>
-          <div class="status-detail" v-if="electronStatus.pid">
-            PID: {{ electronStatus.pid }}
-          </div>
-        </div>
-      </div>
+        </el-card>
+      </el-col>
 
-      <div class="status-card">
-        <div class="card-header">
-          <span class="card-icon icon-backend"></span>
-          <span class="card-title">后端服务</span>
-        </div>
-        <div class="card-body">
-          <div class="status-indicator running">
-            <span class="status-dot"></span>
-            <span class="status-text">运行中</span>
+      <el-col :span="8">
+        <el-card shadow="hover">
+          <template #header>
+            <div style="display: flex; align-items: center; gap: 10px">
+              <el-icon style="font-size: 20px"><Cpu /></el-icon>
+              <span style="font-size: 14px; font-weight: 600">后端服务</span>
+            </div>
+          </template>
+          <div>
+            <el-tag type="success">运行中</el-tag>
+            <div style="margin-top: 8px; font-size: 13px; color: #a0a0b8">Port: 8000</div>
           </div>
-          <div class="status-detail">Port: 8000</div>
-        </div>
-      </div>
+        </el-card>
+      </el-col>
 
-      <div class="status-card">
-        <div class="card-header">
-          <span class="card-icon icon-danmaku"></span>
-          <span class="card-title">弹幕服务</span>
-        </div>
-        <div class="card-body">
-          <div class="status-indicator">
-            <span class="status-dot"></span>
-            <span class="status-text">未启动</span>
+      <el-col :span="8">
+        <el-card shadow="hover">
+          <template #header>
+            <div style="display: flex; align-items: center; gap: 10px">
+              <el-icon style="font-size: 20px"><ChatDotRound /></el-icon>
+              <span style="font-size: 14px; font-weight: 600">弹幕服务</span>
+            </div>
+          </template>
+          <div>
+            <el-tag type="info">未启动</el-tag>
+            <div style="margin-top: 8px; font-size: 13px; color: #a0a0b8">Mode: mock</div>
           </div>
-          <div class="status-detail">Mode: mock</div>
-        </div>
-      </div>
-    </div>
+        </el-card>
+      </el-col>
+    </el-row>
 
     <!-- 悬浮窗控制 -->
-    <div class="control-section">
-      <div class="control-card">
-        <h2>悬浮窗控制</h2>
-        <div class="control-button-wrapper">
-          <button
-            v-if="electronStatus.running"
-            class="control-button stop"
-            :disabled="loading"
-            @click="handleStop"
-          >
-            <span v-if="loading" class="spinner"></span>
-            <span v-else>停止悬浮窗</span>
-          </button>
-          <button
-            v-else
-            class="control-button start"
-            :disabled="loading"
-            @click="handleStart"
-          >
-            <span v-if="loading" class="spinner"></span>
-            <span v-else>启动悬浮窗</span>
-          </button>
-        </div>
-        <div class="control-message" v-if="message">
-          {{ message }}
-        </div>
-      </div>
-    </div>
+    <el-row style="margin-bottom: 32px">
+      <el-col :span="24">
+        <el-card>
+          <h2 style="font-size: 20px; font-weight: 600; margin-bottom: 24px; text-align: center">悬浮窗控制</h2>
+          <div style="text-align: center; margin-bottom: 16px">
+            <el-button
+              v-if="electronStatus.running"
+              type="danger"
+              size="large"
+              :loading="loading"
+              style="width: 200px; height: 56px; font-size: 18px; font-weight: 600"
+              @click="handleStop"
+            >
+              停止悬浮窗
+            </el-button>
+            <el-button
+              v-else
+              type="success"
+              size="large"
+              :loading="loading"
+              style="width: 200px; height: 56px; font-size: 18px; font-weight: 600"
+              @click="handleStart"
+            >
+              启动悬浮窗
+            </el-button>
+          </div>
+          <div v-if="message" style="text-align: center; font-size: 14px; color: #a0a0b8; min-height: 20px">
+            {{ message }}
+          </div>
+        </el-card>
+      </el-col>
+    </el-row>
 
     <!-- 最近活动 -->
-    <div class="activity-section">
-      <div class="activity-card">
-        <h3>最近活动</h3>
-        <div class="activity-list">
-          <div class="activity-item">
-            <span class="activity-time">{{ formatTime(new Date()) }}</span>
-            <span class="activity-text">控制台页面已加载</span>
+    <el-row>
+      <el-col :span="24">
+        <el-card>
+          <template #header>
+            <span style="font-size: 16px; font-weight: 600">最近活动</span>
+          </template>
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 6px">
+              <span style="font-size: 13px; color: #6b6b80; min-width: 60px">
+                {{ formatTime(new Date()) }}
+              </span>
+              <span style="font-size: 14px">控制台页面已加载</span>
+            </div>
           </div>
-        </div>
-      </div>
-    </div>
+        </el-card>
+      </el-col>
+    </el-row>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 import { getElectronStatus, startElectron, stopElectron } from '../services/api'
+import { Monitor, Cpu, ChatDotRound } from '@element-plus/icons-vue'
 
 const electronStatus = ref<{ running: boolean; pid: number | null }>({
   running: false,
@@ -151,7 +169,6 @@ function formatTime(date: Date): string {
 
 onMounted(() => {
   fetchStatus()
-  // 每 3 秒轮询状态
   pollInterval = window.setInterval(fetchStatus, 3000)
 })
 
@@ -167,281 +184,5 @@ onUnmounted(() => {
   padding: 24px;
   max-width: 1200px;
   margin: 0 auto;
-}
-
-.page-header {
-  margin-bottom: 32px;
-}
-
-.page-header h1 {
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin: 0;
-}
-
-/* 状态卡片 */
-.status-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 20px;
-  margin-bottom: 32px;
-}
-
-.status-card {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 20px;
-  transition: all 0.2s ease;
-}
-
-.status-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-
-.card-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-
-.card-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: var(--bg-tertiary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.card-icon::after {
-  content: '';
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.card-icon.icon-backend::after {
-  background: #ffaa00;
-}
-
-.card-icon.icon-danmaku::after {
-  background: #6482ff;
-}
-
-.card-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.status-indicator {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.status-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--text-muted);
-  transition: all 0.3s ease;
-}
-
-.status-indicator.running .status-dot {
-  background: #00d4aa;
-  box-shadow: 0 0 8px #00d4aa;
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.6;
-  }
-}
-
-.status-text {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.status-detail {
-  font-size: 13px;
-  color: var(--text-secondary);
-  font-family: 'Courier New', monospace;
-}
-
-/* 控制区 */
-.control-section {
-  margin-bottom: 32px;
-}
-
-.control-card {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 32px;
-  text-align: center;
-}
-
-.control-card h2 {
-  font-size: 20px;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin: 0 0 24px 0;
-}
-
-.control-button-wrapper {
-  margin-bottom: 16px;
-}
-
-.control-button {
-  font-size: 18px;
-  font-weight: 600;
-  padding: 16px 48px;
-  border: none;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-  min-width: 220px;
-  height: 56px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.control-button.start {
-  background: #00d4aa;
-  color: #1a1a2e;
-}
-
-.control-button.start:hover:not(:disabled) {
-  background: #00e6b8;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 212, 170, 0.3);
-}
-
-.control-button.stop {
-  background: #ff4444;
-  color: white;
-}
-
-.control-button.stop:hover:not(:disabled) {
-  background: #ff5555;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(255, 68, 68, 0.3);
-}
-
-.control-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.spinner {
-  width: 20px;
-  height: 20px;
-  border: 3px solid rgba(255, 255, 255, 0.3);
-  border-top-color: white;
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.control-message {
-  font-size: 14px;
-  color: var(--text-secondary);
-  margin-top: 8px;
-  min-height: 20px;
-}
-
-/* 活动区 */
-.activity-section {
-  margin-bottom: 32px;
-}
-
-.activity-card {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 24px;
-}
-
-.activity-card h3 {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin: 0 0 16px 0;
-}
-
-.activity-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.activity-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 8px;
-  border-radius: var(--radius-sm);
-  transition: background 0.2s ease;
-}
-
-.activity-item:hover {
-  background: var(--bg-tertiary);
-}
-
-.activity-time {
-  font-size: 13px;
-  color: var(--text-muted);
-  font-family: 'Courier New', monospace;
-  min-width: 60px;
-}
-
-.activity-text {
-  font-size: 14px;
-  color: var(--text-primary);
-}
-
-/* 响应式 */
-@media (max-width: 768px) {
-  .dashboard-page {
-    padding: 16px;
-  }
-
-  .status-cards {
-    grid-template-columns: 1fr;
-  }
-
-  .control-button {
-    width: 100%;
-    font-size: 16px;
-    padding: 14px 32px;
-  }
 }
 </style>

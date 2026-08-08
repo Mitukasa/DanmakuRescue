@@ -1,45 +1,59 @@
 <template>
-  <nav class="sidebar">
+  <el-menu
+    :default-active="currentPath"
+    router
+    class="sidebar-menu"
+    background-color="#252540"
+    text-color="#a0a0b8"
+    active-text-color="#00d4aa"
+  >
     <div class="sidebar-header">
-      <span class="logo">弹</span>
+      <div class="logo">弹</div>
       <span class="title">弹幕救场</span>
     </div>
-    <ul class="nav-list">
-      <li v-for="item in navItems" :key="item.path">
-        <router-link :to="item.path" :class="['nav-item', { active: route.path === item.path }]">
-          <span class="nav-dot" :class="'dot-' + item.dotColor"></span>
-          <span class="nav-label">{{ item.label }}</span>
-        </router-link>
-      </li>
-    </ul>
+
+    <el-menu-item index="/dashboard">
+      <el-icon><Monitor /></el-icon>
+      <span>控制台</span>
+    </el-menu-item>
+
+    <el-menu-item index="/knowledge">
+      <el-icon><Document /></el-icon>
+      <span>知识库管理</span>
+    </el-menu-item>
+
+    <el-menu-item index="/config">
+      <el-icon><Setting /></el-icon>
+      <span>系统配置</span>
+    </el-menu-item>
+
+    <el-menu-item index="/history">
+      <el-icon><Clock /></el-icon>
+      <span>历史记录</span>
+    </el-menu-item>
+
     <div class="sidebar-footer">
-      <span class="version">v0.1.0</span>
+      <span>v0.1.0</span>
     </div>
-  </nav>
+  </el-menu>
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useRoute } from 'vue-router'
+import { Monitor, Document, Setting, Clock } from '@element-plus/icons-vue'
 
 const route = useRoute()
-
-const navItems = [
-  { path: '/dashboard', dotColor: 'blue', label: '控制台' },
-  { path: '/knowledge', dotColor: 'green', label: '知识库管理' },
-  { path: '/config', dotColor: 'orange', label: '系统配置' },
-  { path: '/history', dotColor: 'purple', label: '历史记录' },
-]
+const currentPath = computed(() => route.path)
 </script>
 
 <style scoped>
-.sidebar {
-  width: var(--sidebar-width);
-  background: var(--bg-secondary);
-  border-right: 1px solid var(--border);
+.sidebar-menu {
+  width: 220px;
+  height: 100vh;
+  border-right: 1px solid #3a3a5c;
   display: flex;
   flex-direction: column;
-  flex-shrink: 0;
-  height: 100vh;
 }
 
 .sidebar-header {
@@ -47,7 +61,7 @@ const navItems = [
   align-items: center;
   gap: 10px;
   padding: 20px 16px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid #3a3a5c;
 }
 
 .logo {
@@ -57,8 +71,8 @@ const navItems = [
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: var(--accent);
-  color: var(--bg-primary);
+  background: #00d4aa;
+  color: #1a1a2e;
   font-size: 16px;
   font-weight: 700;
 }
@@ -66,79 +80,49 @@ const navItems = [
 .title {
   font-size: 16px;
   font-weight: 700;
-  color: var(--text-primary);
+  color: #e0e0e0;
 }
 
-.nav-list {
-  list-style: none;
-  padding: 12px 8px;
-  flex: 1;
+.sidebar-footer {
+  margin-top: auto;
+  padding: 12px 16px;
+  text-align: center;
+  font-size: 11px;
+  color: #6b6b80;
+  border-top: 1px solid #3a3a5c;
 }
 
-.nav-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: var(--radius-sm);
-  color: var(--text-secondary);
-  text-decoration: none;
-  font-size: 14px;
-  transition: all 0.2s ease;
-  margin-bottom: 4px;
+.el-menu {
+  border-right: none;
 }
 
-.nav-item:hover {
-  background: var(--bg-tertiary);
-  color: var(--text-primary);
+.el-menu-item {
+  height: 50px;
+  line-height: 50px;
+  margin: 4px 8px;
+  border-radius: 6px;
 }
 
-.nav-item.active {
-  background: var(--accent-dim);
-  color: var(--accent);
+.el-menu-item:hover {
+  background-color: #2d2d4a !important;
+}
+
+.el-menu-item.is-active {
+  background-color: rgba(0, 212, 170, 0.15) !important;
   font-weight: 600;
 }
 
-.nav-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  margin-right: 4px;
-  flex-shrink: 0;
-}
-
-.dot-blue { background: #6482ff; }
-.dot-green { background: #00d4aa; }
-.dot-orange { background: #ffaa00; }
-.dot-purple { background: #b480ff; }
-
-.sidebar-footer {
-  padding: 12px 16px;
-  border-top: 1px solid var(--border);
-  text-align: center;
-}
-
-.version {
-  font-size: 11px;
-  color: var(--text-muted);
-}
-
 @media (max-width: 768px) {
-  .sidebar {
+  .sidebar-menu {
     width: 60px;
   }
   .title,
-  .nav-label {
+  .el-menu-item span {
     display: none;
   }
   .sidebar-header {
     justify-content: center;
     padding: 20px 8px;
-  }
-  .nav-item {
-    justify-content: center;
-    padding: 10px 8px;
   }
 }
 </style>

@@ -1,72 +1,71 @@
 <template>
-  <div class="page">
-    <div class="page-header">
-      <h1 class="page-title">历史回复记录</h1>
-      <button class="btn btn-secondary" :disabled="loading" @click="loadHistory">
-        {{ loading ? '刷新中...' : '刷新' }}
-      </button>
-    </div>
+  <div style="max-width: 1100px">
+    <el-row justify="space-between" align="middle" style="margin-bottom: 20px">
+      <el-col :span="12">
+        <h1 style="font-size: 20px; font-weight: 700; margin: 0">历史回复记录</h1>
+      </el-col>
+      <el-col :span="4" style="text-align: right">
+        <el-button :loading="loading" style="width: 100px" @click="loadHistory">
+          {{ loading ? '刷新中...' : '刷新' }}
+        </el-button>
+      </el-col>
+    </el-row>
 
-    <!-- Loading -->
-    <div v-if="loading && items.length === 0" class="loading-center">
-      <div class="loading-spinner"></div>
+    <div v-if="loading && items.length === 0" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 0; gap: 12px; color: #a0a0b8">
+      <el-icon class="is-loading" :size="32"><Loading /></el-icon>
       <span>加载历史记录...</span>
     </div>
 
-    <!-- 空状态 -->
-    <div v-else-if="items.length === 0" class="card">
-      <div class="empty-state">
-        <div class="icon-placeholder"></div>
+    <el-card v-else-if="items.length === 0">
+      <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; color: #a0a0b8; gap: 12px">
+        <el-icon :size="48" style="opacity: 0.5"><Clock /></el-icon>
         <div>暂无历史记录</div>
       </div>
-    </div>
+    </el-card>
 
-    <!-- 记录表格 -->
-    <div v-else class="card">
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>时间</th>
-              <th>弹幕内容</th>
-              <th>回复</th>
-              <th>来源</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="item in items" :key="item.danmaku_id">
-              <td class="time-cell">{{ formatTime(item.timestamp) }}</td>
-              <td class="danmaku-cell">{{ item.danmaku_content }}</td>
-              <td class="reply-cell">{{ item.reply }}</td>
-              <td>
-                <span :class="['source-badge', getSourceClass(item.source)]">
-                  {{ getSourceLabel(item.source) }}
-                </span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+    <el-card v-else>
+      <el-table :data="items" stripe style="width: 100%">
+        <el-table-column label="时间" width="160">
+          <template #default="{ row }">
+            <span style="color: #a0a0b8; font-size: 13px; white-space: nowrap">{{ formatTime(row.timestamp) }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column prop="danmaku_content" label="弹幕内容" min-width="200">
+          <template #default="{ row }">
+            <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 200px; display: inline-block">{{ row.danmaku_content }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column prop="reply" label="回复" min-width="300">
+          <template #default="{ row }">
+            <span style="color: #a0a0b8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 300px; display: inline-block">{{ row.reply }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="来源" width="120">
+          <template #default="{ row }">
+            <el-tag :type="getSourceType(row.source)">{{ getSourceLabel(row.source) }}</el-tag>
+          </template>
+        </el-table-column>
+      </el-table>
 
-      <div class="stats-bar">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 0 4px; font-size: 13px; color: #a0a0b8; border-top: 1px solid #3a3a5c; margin-top: 8px">
         <span>共 {{ items.length }} 条记录</span>
-        <span class="separator">|</span>
+        <span style="color: #6b6b80">|</span>
         <span>RAG: {{ countBySource('rag') }}</span>
-        <span class="separator">|</span>
+        <span style="color: #6b6b80">|</span>
         <span>搜索: {{ countBySource('search') }}</span>
-        <span class="separator">|</span>
+        <span style="color: #6b6b80">|</span>
         <span>LLM: {{ countBySource('llm') }}</span>
       </div>
-    </div>
+    </el-card>
   </div>
 </template>
 
 <script setup lang="ts">
-import { inject, onMounted, ref } from 'vue'
+import { onMounted, ref } from 'vue'
+import { ElMessage } from 'element-plus'
 import { getHistory } from '../services/api'
 import type { ReplyResult } from '../../../../../shared/types'
-
-const showToast = inject<(type: 'success' | 'error' | 'info', msg: string) => void>('showToast')!
+import { Loading, Clock } from '@element-plus/icons-vue'
 
 const loading = ref(true)
 const items = ref<(ReplyResult & { timestamp?: string })[]>([])
@@ -77,7 +76,7 @@ async function loadHistory() {
     const res = await getHistory()
     items.value = res.items || []
   } catch (err: any) {
-    showToast('error', err.message || '加载历史记录失败')
+    ElMessage.error(err.message || '加载历史记录失败')
   } finally {
     loading.value = false
   }
@@ -95,7 +94,7 @@ function formatTime(ts?: string): string {
       second: '2-digit',
     })
   } catch {
-    return ts
+    return ts || '-'
   }
 }
 
@@ -108,8 +107,13 @@ function getSourceLabel(source: string): string {
   return labels[source] || source
 }
 
-function getSourceClass(source: string): string {
-  return `source-${source}`
+function getSourceType(source: string): 'success' | 'warning' | 'info' | '' {
+  const types: Record<string, 'success' | 'warning' | 'info' | ''> = {
+    rag: 'success',
+    search: '',
+    llm: 'warning',
+  }
+  return types[source] || ''
 }
 
 function countBySource(source: string): number {
@@ -118,81 +122,3 @@ function countBySource(source: string): number {
 
 onMounted(loadHistory)
 </script>
-
-<style scoped>
-.page {
-  max-width: 1100px;
-}
-
-.page-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.page-title {
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.time-cell {
-  color: var(--text-secondary);
-  font-size: 13px;
-  font-family: 'Courier New', monospace;
-  white-space: nowrap;
-}
-
-.danmaku-cell {
-  max-width: 200px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.reply-cell {
-  max-width: 300px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--text-secondary);
-}
-
-.source-badge {
-  display: inline-block;
-  padding: 2px 10px;
-  border-radius: 4px;
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.source-rag {
-  background: rgba(0, 212, 170, 0.15);
-  color: var(--accent);
-}
-
-.source-search {
-  background: rgba(100, 130, 255, 0.15);
-  color: #6482ff;
-}
-
-.source-llm {
-  background: rgba(255, 170, 0, 0.15);
-  color: #ffaa00;
-}
-
-.stats-bar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 0 4px;
-  font-size: 13px;
-  color: var(--text-secondary);
-  border-top: 1px solid var(--border);
-  margin-top: 8px;
-}
-
-.separator {
-  color: var(--text-muted);
-}
-</style>

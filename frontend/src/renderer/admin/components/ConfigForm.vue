@@ -1,199 +1,217 @@
 <template>
-  <div class="config-form">
+  <el-form :model="form" label-width="120px" class="config-form">
     <!-- LLM 配置 -->
-    <div class="card">
-      <div class="section-title">LLM 配置</div>
+    <el-card style="margin-bottom: 20px">
+      <template #header>
+        <span style="font-size: 14px; font-weight: 600; color: #00d4aa">LLM 配置</span>
+      </template>
 
-      <div class="form-row">
-        <div class="form-group flex-1">
-          <label class="form-label">模型提供商</label>
-          <select v-model="form.llm.provider" class="form-select">
-            <option value="deepseek">DeepSeek</option>
-            <option value="openai">OpenAI</option>
-            <option value="qwen">通义千问</option>
-            <option value="ollama">Ollama (本地)</option>
-          </select>
-        </div>
-        <div class="form-group flex-2">
-          <div class="model-label-row">
-            <label class="form-label" style="margin-bottom: 0">模型名称</label>
-            <button
-              class="btn-fetch-models"
-              :disabled="loadingModels"
-              @click="fetchModels"
-              type="button"
-            >
-              {{ loadingModels ? '获取中...' : '拉取模型列表' }}
-            </button>
-          </div>
-          <select v-if="models.length > 0" v-model="form.llm.model" class="form-select">
-            <option v-for="m in models" :key="m.id" :value="m.id">{{ m.name || m.id }}</option>
-          </select>
-          <input
-            v-else
-            v-model="form.llm.model"
-            class="form-input"
-            placeholder="如 deepseek-chat"
-          />
-          <div v-if="modelsError" class="field-hint error">{{ modelsError }}</div>
-        </div>
-      </div>
+      <el-row :gutter="20">
+        <el-col :span="8">
+          <el-form-item label="模型提供商">
+            <el-select v-model="form.llm.provider" style="width: 100%">
+              <el-option value="deepseek" label="DeepSeek" />
+              <el-option value="openai" label="OpenAI" />
+              <el-option value="qwen" label="通义千问" />
+              <el-option value="ollama" label="Ollama (本地)" />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="16">
+          <el-form-item>
+            <template #label>
+              <div style="display: flex; align-items: center; justify-content: space-between; width: 100%">
+                <span>模型名称</span>
+                <el-button
+                  size="small"
+                  :loading="loadingModels"
+                  @click="fetchModels"
+                  style="width: 120px"
+                >
+                  {{ loadingModels ? '获取中...' : '拉取模型列表' }}
+                </el-button>
+              </div>
+            </template>
+            <el-select v-if="models.length > 0" v-model="form.llm.model" style="width: 100%">
+              <el-option v-for="m in models" :key="m.id" :value="m.id" :label="m.name || m.id" />
+            </el-select>
+            <el-input v-else v-model="form.llm.model" placeholder="如 deepseek-chat" />
+            <div v-if="modelsError" style="font-size: 12px; color: #ff4757; margin-top: 4px">{{ modelsError }}</div>
+          </el-form-item>
+        </el-col>
+      </el-row>
 
-      <div class="form-group" v-if="form.llm.provider !== 'ollama'">
-        <label class="form-label">API Key</label>
-        <input v-model="form.llm.api_key" type="password" class="form-input" placeholder="sk-..." />
-      </div>
+      <el-form-item v-if="form.llm.provider !== 'ollama'" label="API Key">
+        <el-input v-model="form.llm.api_key" type="password" placeholder="sk-..." show-password />
+      </el-form-item>
 
-      <div class="form-group">
-        <label class="form-label">API 地址</label>
-        <input v-model="form.llm.base_url" class="form-input" placeholder="https://api.deepseek.com" />
-      </div>
+      <el-form-item label="API 地址">
+        <el-input v-model="form.llm.base_url" placeholder="https://api.deepseek.com" />
+      </el-form-item>
 
-      <div class="form-row">
-        <div class="form-group flex-1">
-          <label class="form-label">温度 (0-1)</label>
-          <input v-model.number="form.llm.temperature" type="number" min="0" max="1" step="0.1" class="form-input" />
-        </div>
-        <div class="form-group flex-1">
-          <label class="form-label">最大 Token 数</label>
-          <input v-model.number="form.llm.max_tokens" type="number" min="10" max="4096" class="form-input" />
-        </div>
-      </div>
-    </div>
+      <el-row :gutter="20">
+        <el-col :span="12">
+          <el-form-item label="温度 (0-1)">
+            <el-input-number v-model="form.llm.temperature" :min="0" :max="1" :step="0.1" style="width: 100%" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="最大 Token 数">
+            <el-input-number v-model="form.llm.max_tokens" :min="10" :max="4096" style="width: 100%" />
+          </el-form-item>
+        </el-col>
+      </el-row>
+    </el-card>
 
     <!-- 回复风格 -->
-    <div class="card">
-      <div class="section-title">回复风格</div>
+    <el-card style="margin-bottom: 20px">
+      <template #header>
+        <span style="font-size: 14px; font-weight: 600; color: #00d4aa">回复风格</span>
+      </template>
 
-      <div class="form-row">
-        <div class="form-group flex-1">
-          <label class="form-label">最大字数</label>
-          <input v-model.number="form.reply.max_length" type="number" min="10" max="500" class="form-input" />
-        </div>
-        <div class="form-group flex-1">
-          <label class="form-label">风格</label>
-          <select v-model="form.reply.style" class="form-select">
-            <option value="口语化">口语化</option>
-            <option value="专业">专业</option>
-            <option value="幽默">幽默</option>
-          </select>
-        </div>
-      </div>
-    </div>
+      <el-row :gutter="20">
+        <el-col :span="12">
+          <el-form-item label="最大字数">
+            <el-input-number v-model="form.reply.max_length" :min="10" :max="500" style="width: 100%" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="风格">
+            <el-select v-model="form.reply.style" style="width: 100%">
+              <el-option value="口语化" label="口语化" />
+              <el-option value="专业" label="专业" />
+              <el-option value="幽默" label="幽默" />
+            </el-select>
+          </el-form-item>
+        </el-col>
+      </el-row>
+    </el-card>
 
     <!-- 搜索配置 -->
-    <div class="card">
-      <div class="section-title">搜索配置</div>
+    <el-card style="margin-bottom: 20px">
+      <template #header>
+        <span style="font-size: 14px; font-weight: 600; color: #00d4aa">搜索配置</span>
+      </template>
 
-      <div class="form-row">
-        <div class="form-group flex-1">
-          <label class="checkbox-wrap">
-            <input v-model="form.search.enabled" type="checkbox" />
-            <span>启用联网搜索</span>
-          </label>
-        </div>
-        <div class="form-group flex-1">
-          <label class="form-label">搜索引擎</label>
-          <select v-model="form.search.engine" class="form-select" :disabled="!form.search.enabled">
-            <option value="duckduckgo">DuckDuckGo</option>
-            <option value="serpapi">SerpAPI</option>
-            <option value="bocha">Bocha</option>
-          </select>
-        </div>
-      </div>
-    </div>
+      <el-row :gutter="20">
+        <el-col :span="12">
+          <el-form-item label="启用联网搜索">
+            <el-switch v-model="form.search.enabled" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="搜索引擎">
+            <el-select v-model="form.search.engine" :disabled="!form.search.enabled" style="width: 100%">
+              <el-option value="duckduckgo" label="DuckDuckGo" />
+              <el-option value="serpapi" label="SerpAPI" />
+              <el-option value="bocha" label="Bocha" />
+            </el-select>
+          </el-form-item>
+        </el-col>
+      </el-row>
+    </el-card>
 
     <!-- 平台配置 -->
-    <div class="card">
-      <div class="section-title">平台配置</div>
+    <el-card style="margin-bottom: 20px">
+      <template #header>
+        <span style="font-size: 14px; font-weight: 600; color: #00d4aa">平台配置</span>
+      </template>
 
-      <div class="platform-row">
-        <label class="checkbox-wrap">
-          <input v-model="form.platforms.bilibili.enabled" type="checkbox" />
-          <span>B站</span>
-        </label>
-        <div class="platform-field">
-          <label class="form-label">房间号</label>
-          <div class="platform-input-row">
-            <input
+      <!-- B站 -->
+      <el-form-item label="B站">
+        <template #label>
+          <div style="display: flex; align-items: center; gap: 8px">
+            <el-checkbox v-model="form.platforms.bilibili.enabled">B站</el-checkbox>
+          </div>
+        </template>
+        <el-row :gutter="10" align="middle">
+          <el-col :span="16">
+            <el-input
               v-model="form.platforms.bilibili.room_id"
-              class="form-input room-input"
               placeholder="输入直播间号"
               :disabled="!form.platforms.bilibili.enabled"
+              type="number"
             />
-            <button
-              class="btn btn-small btn-test"
-              :disabled="testingBilibili || !form.platforms.bilibili.room_id || !form.platforms.bilibili.enabled"
+          </el-col>
+          <el-col :span="8">
+            <el-button
+              :loading="testingBilibili"
+              :disabled="!form.platforms.bilibili.room_id || !form.platforms.bilibili.enabled"
+              style="width: 120px"
               @click="handleTestBilibili"
             >
               {{ testingBilibili ? '测试中...' : '测试连接' }}
-            </button>
-          </div>
-          <div v-if="bilibiliTestResult" class="test-result" :class="bilibiliTestResult.success ? 'success' : 'error'">
-            {{ bilibiliTestResult.message }}
-          </div>
+            </el-button>
+          </el-col>
+        </el-row>
+        <div v-if="bilibiliTestResult" :style="{ fontSize: '12px', marginTop: '4px', color: bilibiliTestResult.success ? '#00d4aa' : '#ff4757' }">
+          {{ bilibiliTestResult.message }}
         </div>
-      </div>
+      </el-form-item>
 
-      <div class="platform-row">
-        <label class="checkbox-wrap">
-          <input v-model="form.platforms.douyin.enabled" type="checkbox" />
-          <span>抖音</span>
-        </label>
-        <div class="platform-field">
-          <label class="form-label">直播间 ID</label>
-          <div class="platform-input-row">
-            <input
+      <!-- 抖音 -->
+      <el-form-item label="抖音">
+        <template #label>
+          <div style="display: flex; align-items: center; gap: 8px">
+            <el-checkbox v-model="form.platforms.douyin.enabled">抖音</el-checkbox>
+          </div>
+        </template>
+        <el-row :gutter="10" align="middle">
+          <el-col :span="16">
+            <el-input
               v-model="form.platforms.douyin.room_id"
-              class="form-input room-input"
               placeholder="输入直播间 ID"
               :disabled="!form.platforms.douyin.enabled"
             />
-            <button
-              class="btn btn-small btn-test"
-              :disabled="testingDouyin || !form.platforms.douyin.room_id || !form.platforms.douyin.enabled"
+          </el-col>
+          <el-col :span="8">
+            <el-button
+              :loading="testingDouyin"
+              :disabled="!form.platforms.douyin.room_id || !form.platforms.douyin.enabled"
+              style="width: 120px"
               @click="handleTestDouyin"
             >
               {{ testingDouyin ? '测试中...' : '测试连接' }}
-            </button>
-          </div>
-          <div v-if="douyinTestResult" class="test-result" :class="douyinTestResult.success ? 'success' : 'error'">
-            {{ douyinTestResult.message }}
-          </div>
+            </el-button>
+          </el-col>
+        </el-row>
+        <div v-if="douyinTestResult" :style="{ fontSize: '12px', marginTop: '4px', color: douyinTestResult.success ? '#00d4aa' : '#ff4757' }">
+          {{ douyinTestResult.message }}
         </div>
-      </div>
+      </el-form-item>
 
-      <div class="platform-row">
-        <label class="checkbox-wrap">
-          <input v-model="form.platforms.wechat.enabled" type="checkbox" />
-          <span>视频号</span>
-        </label>
-        <div class="platform-field">
-          <label class="form-label">直播间 ID</label>
-          <div class="platform-input-row">
-            <input
-              v-model="form.platforms.wechat.room_id"
-              class="form-input room-input"
-              placeholder="输入直播间 ID"
-              :disabled="!form.platforms.wechat.enabled"
-            />
+      <!-- 视频号 -->
+      <el-form-item label="视频号">
+        <template #label>
+          <div style="display: flex; align-items: center; gap: 8px">
+            <el-checkbox v-model="form.platforms.wechat.enabled">视频号</el-checkbox>
           </div>
-        </div>
-      </div>
-    </div>
+        </template>
+        <el-input
+          v-model="form.platforms.wechat.room_id"
+          placeholder="输入直播间 ID"
+          :disabled="!form.platforms.wechat.enabled"
+        />
+      </el-form-item>
+    </el-card>
 
     <!-- 操作按钮 -->
-    <div class="form-actions">
-      <button class="btn btn-secondary" :disabled="saving" @click="handleReset">重置</button>
-      <button class="btn btn-primary" :disabled="saving" @click="handleSave">
-        {{ saving ? '保存中...' : '保存配置' }}
-      </button>
-    </div>
-  </div>
+    <el-row justify="end" :gutter="12">
+      <el-col :span="2">
+        <el-button :disabled="saving" style="width: 120px" @click="handleReset">重置</el-button>
+      </el-col>
+      <el-col :span="2">
+        <el-button type="primary" :loading="saving" style="width: 120px" @click="handleSave">
+          {{ saving ? '保存中...' : '保存配置' }}
+        </el-button>
+      </el-col>
+    </el-row>
+  </el-form>
 </template>
 
 <script setup lang="ts">
 import { inject, reactive, ref, watch } from 'vue'
+import { ElMessage } from 'element-plus'
 import { saveConfig, getLLMModels, testBilibili, testDouyin } from '../services/api'
 
 interface ConfigForm {
@@ -228,8 +246,6 @@ const emit = defineEmits<{
   (e: 'saved'): void
 }>()
 
-const showToast = inject<(type: 'success' | 'error' | 'info', msg: string) => void>('showToast')!
-
 const form = reactive<ConfigForm>({
   llm: { provider: 'deepseek', model: 'deepseek-chat', api_key: '', base_url: '', temperature: 0.3, max_tokens: 256 },
   reply: { max_length: 50, style: '口语化' },
@@ -257,7 +273,6 @@ watch(() => props.initialData, (val) => {
   }
 }, { immediate: true })
 
-// 切换供应商时自动更新 API 地址和默认模型
 const PROVIDER_DEFAULTS: Record<string, { base_url: string; model: string }> = {
   deepseek: { base_url: 'https://api.deepseek.com', model: 'deepseek-chat' },
   openai: { base_url: 'https://api.openai.com/v1', model: 'gpt-4o' },
@@ -271,7 +286,6 @@ watch(() => form.llm.provider, (newProvider) => {
     form.llm.base_url = defaults.base_url
     form.llm.model = defaults.model
   }
-  // 切换供应商后清空已拉取的模型列表
   models.value = []
   modelsError.value = ''
 })
@@ -281,7 +295,6 @@ const models = ref<Array<{ id: string; name: string }>>([])
 const loadingModels = ref(false)
 const modelsError = ref('')
 
-// 测试连接状态
 const testingBilibili = ref(false)
 const testingDouyin = ref(false)
 const bilibiliTestResult = ref<{ success: boolean; message: string } | null>(null)
@@ -294,14 +307,12 @@ async function fetchModels() {
   loadingModels.value = true
   modelsError.value = ''
   try {
-    // 如果 base_url 为空，自动填入当前供应商的默认地址
     if (!form.llm.base_url) {
       const defaults = PROVIDER_DEFAULTS[form.llm.provider]
       if (defaults) {
         form.llm.base_url = defaults.base_url
       }
     }
-    // 先保存当前 LLM 配置，确保后端用最新的 Key 和 base_url
     await saveConfig('llm', {
       provider: form.llm.provider,
       model: form.llm.model,
@@ -348,17 +359,16 @@ async function handleSave() {
         wechat: form.platforms.wechat,
       }),
     ])
-    showToast('success', '配置已保存')
+    ElMessage.success('配置已保存')
     emit('saved')
   } catch (err: any) {
-    showToast('error', err.message || '保存失败')
+    ElMessage.error(err.message || '保存失败')
   } finally {
     saving.value = false
   }
 }
 
 function handleReset() {
-  // 重新加载原始数据
   if (props.initialData) {
     Object.assign(form.llm, props.initialData.llm || {})
     Object.assign(form.reply, props.initialData.reply || {})
@@ -372,7 +382,7 @@ function handleReset() {
     if (props.initialData.llm?.base_url !== undefined) form.llm.base_url = props.initialData.llm.base_url
     if (props.initialData.llm?.temperature !== undefined) form.llm.temperature = props.initialData.llm.temperature
   }
-  showToast('info', '已重置为原始配置')
+  ElMessage.info('已重置为原始配置')
 }
 
 async function handleTestBilibili() {
@@ -412,138 +422,6 @@ async function handleTestDouyin() {
 
 <style scoped>
 .config-form {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.form-row {
-  display: flex;
-  gap: 16px;
-}
-
-.flex-1 { flex: 1; }
-.flex-2 { flex: 2; }
-
-.platform-row {
-  display: flex;
-  align-items: flex-end;
-  gap: 24px;
-}
-
-.platform-field {
-  flex: 1;
-}
-
-.room-input {
-  max-width: 200px;
-}
-
-.platform-input-row {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-
-.btn-small {
-  padding: 6px 12px;
-  font-size: 12px;
-  min-width: auto;
-  white-space: nowrap;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.btn-small:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.btn-test {
-  background: transparent;
-  border: 1px solid #00d4aa;
-  color: #00d4aa;
-}
-
-.btn-test:hover:not(:disabled) {
-  background: #00d4aa;
-  color: #1a1a2e;
-}
-
-.test-result {
-  margin-top: 4px;
-  font-size: 12px;
-  padding: 4px 8px;
-  border-radius: 4px;
-}
-
-.test-result.success {
-  color: #00d4aa;
-  background: rgba(0, 212, 170, 0.1);
-}
-
-.test-result.error {
-  color: #ff6b6b;
-  background: rgba(255, 107, 107, 0.1);
-}
-
-.model-label-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 6px;
-}
-
-.btn-fetch-models {
-  background: var(--bg-tertiary, #252540);
-  color: var(--accent, #00d4aa);
-  border: 1px solid var(--accent, #00d4aa);
-  padding: 3px 10px;
-  border-radius: 6px;
-  font-size: 12px;
-  cursor: pointer;
-  transition: all 0.2s;
-  white-space: nowrap;
-  margin-left: auto;
-}
-
-.btn-fetch-models:hover:not(:disabled) {
-  background: var(--accent, #00d4aa);
-  color: var(--bg-primary, #1a1a2e);
-}
-
-.btn-fetch-models:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.field-hint {
-  font-size: 12px;
-  margin-top: 4px;
-  color: var(--text-secondary, #a0a0b8);
-}
-
-.field-hint.error {
-  color: #ff6b6b;
-}
-
-.form-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  padding-top: 8px;
-}
-
-@media (max-width: 768px) {
-  .form-row {
-    flex-direction: column;
-    gap: 0;
-  }
-  .platform-row {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+  max-width: 900px;
 }
 </style>
