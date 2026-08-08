@@ -171,6 +171,11 @@ def _register_config_routes(app: FastAPI) -> None:
                 intent_service.reload()
             elif section == "search":
                 search_service.reload()
+            elif section == "platforms":
+                # 保存平台配置后，自动连接/断开弹幕
+                from app.services.danmaku_service import danmaku_service
+                results = await danmaku_service.start_all()
+                logger.info(f"平台配置更新，弹幕服务状态: {results}")
 
             return APIResponse(success=True, message=f"配置 {section} 已更新")
         except Exception as e:
