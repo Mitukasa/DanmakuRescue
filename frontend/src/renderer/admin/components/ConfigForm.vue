@@ -38,7 +38,7 @@
         </div>
       </div>
 
-      <div class="form-group">
+      <div class="form-group" v-if="form.llm.provider !== 'ollama'">
         <label class="form-label">API Key</label>
         <input v-model="form.llm.api_key" type="password" class="form-input" placeholder="sk-..." />
       </div>
@@ -187,12 +187,30 @@ watch(() => props.initialData, (val) => {
     if (val.platforms) {
       Object.assign(form.platforms.bilibili, val.platforms.bilibili || {})
     }
-    // settings.yaml 中有些字段在 types.ts 里没有但在 api 端有
     if (val.llm?.api_key !== undefined) form.llm.api_key = val.llm.api_key
     if (val.llm?.base_url !== undefined) form.llm.base_url = val.llm.base_url
     if (val.llm?.temperature !== undefined) form.llm.temperature = val.llm.temperature
   }
 }, { immediate: true })
+
+// 切换供应商时自动更新 API 地址和默认模型
+const PROVIDER_DEFAULTS: Record<string, { base_url: string; model: string }> = {
+  deepseek: { base_url: 'https://api.deepseek.com', model: 'deepseek-chat' },
+  openai: { base_url: 'https://api.openai.com/v1', model: 'gpt-4o' },
+  qwen: { base_url: 'https://dashscope.aliyuncs.com/compatible-mode/v1', model: 'qwen-turbo' },
+  ollama: { base_url: 'http://localhost:11434/v1', model: 'llama3' },
+}
+
+watch(() => form.llm.provider, (newProvider) => {
+  const defaults = PROVIDER_DEFAULTS[newProvider]
+  if (defaults) {
+    form.llm.base_url = defaults.base_url
+    form.llm.model = defaults.model
+  }
+  // 切换供应商后清空已拉取的模型列表
+  models.value = []
+  modelsError.value = ''
+})
 
 const saving = ref(false)
 const models = ref<Array<{ id: string; name: string }>>([])
@@ -203,13 +221,22 @@ async function fetchModels() {
   loadingModels.value = true
   modelsError.value = ''
   try {
+    // 先保存当前 LLM 配置，确保后端用最新的 Key 和 base_url
+    await saveConfig('llm', {
+      provider: form.llm.provider,
+      model: form.llm.model,
+      api_key: form.llm.api_key,
+      base_url: form.llm.base_url,
+      temperature: form.llm.temperature,
+      max_tokens: form.llm.max_tokens,
+    })
     const res = await getLLMModels()
     models.value = res.models || []
     if (models.value.length === 0) {
-      modelsError.value = '未获取到可用模型'
+      modelsError.value = '未获取到可用模型，请检查 API Key 是否正确'
     }
   } catch (err: any) {
-    modelsError.value = err.message || '获取模型列表失败，请手动输入'
+    modelsError.value = err.message || '获取模型列表失败，请检查 API Key 和地址后重试'
   } finally {
     loadingModels.value = false
   }
