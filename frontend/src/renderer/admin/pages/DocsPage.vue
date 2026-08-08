@@ -475,9 +475,8 @@ const replyStyles = [
 
 /* 右侧内容区 */
 .docs-main {
-  flex: 1;
-  margin-left: 400px;  /* 紧贴导航栏右边缘 */
-  padding: 20px;
+  margin-left: 148px;  /* nav(180) - main-content-padding(32) = 148 */
+  padding: 0 20px 20px 20px;
 }
 
 .docs-header {
