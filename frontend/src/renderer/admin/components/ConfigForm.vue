@@ -30,9 +30,10 @@
             <option v-for="m in models" :key="m.id" :value="m.id">{{ m.name || m.id }}</option>
           </select>
           <input
+            v-else
             v-model="form.llm.model"
             class="form-input"
-            :placeholder="models.length > 0 ? '或手动输入模型名称' : '如 deepseek-chat'"
+            placeholder="如 deepseek-chat"
           />
           <div v-if="modelsError" class="field-hint error">{{ modelsError }}</div>
         </div>
@@ -221,6 +222,13 @@ async function fetchModels() {
   loadingModels.value = true
   modelsError.value = ''
   try {
+    // 如果 base_url 为空，自动填入当前供应商的默认地址
+    if (!form.llm.base_url) {
+      const defaults = PROVIDER_DEFAULTS[form.llm.provider]
+      if (defaults) {
+        form.llm.base_url = defaults.base_url
+      }
+    }
     // 先保存当前 LLM 配置，确保后端用最新的 Key 和 base_url
     await saveConfig('llm', {
       provider: form.llm.provider,
