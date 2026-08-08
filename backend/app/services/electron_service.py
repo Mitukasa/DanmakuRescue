@@ -6,9 +6,21 @@ from __future__ import annotations
 
 import subprocess
 import os
+import sys
 import logging
 
 logger = logging.getLogger("electron_service")
+
+
+def _is_windows() -> bool:
+    return sys.platform == "win32"
+
+
+def _cmd(cmd: str) -> str:
+    """Windows 上 npx/node 需要 .cmd 后缀"""
+    if _is_windows():
+        return f"{cmd}.cmd"
+    return cmd
 
 
 class ElectronService:
@@ -30,22 +42,39 @@ class ElectronService:
 
         try:
             # 先构建前端
-            logger.info("正在构建前端...")
-            subprocess.run(
-                ["npx", "vite", "build"],
+            logger.info(f"正在构建前端: {self._frontend_dir}")
+            build_result = subprocess.run(
+                f"{_cmd('npx')} vite build" if _is_windows() else ["npx", "vite", "build"],
                 cwd=self._frontend_dir,
                 capture_output=True,
-                timeout=60,
+                text=True,
+                timeout=120,
+                shell=_is_windows(),
             )
+            if build_result.returncode != 0:
+                logger.error(f"前端构建失败: {build_result.stderr}")
+                return {"running": False, "pid": None, "message": f"前端构建失败: {build_result.stderr[:200]}"}
             logger.info("前端构建完成，启动 Electron...")
 
-            # 启动 Electron
-            self._process = subprocess.Popen(
-                ["npx", "electron", "."],
-                cwd=self._frontend_dir,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-            )
+            # 直接调 electron 可执行文件（更可靠）
+            electron_bin = os.path.join(self._frontend_dir, "node_modules", ".bin", "electron.cmd" if _is_windows() else "electron")
+            if not os.path.exists(electron_bin):
+                # 回退：用 npx
+                logger.info("electron 二进制未找到，使用 npx")
+                self._process = subprocess.Popen(
+                    f"{_cmd('npx')} electron ." if _is_windows() else ["npx", "electron", "."],
+                    cwd=self._frontend_dir,
+                    shell=_is_windows(),
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                )
+            else:
+                self._process = subprocess.Popen(
+                    [electron_bin, "."],
+                    cwd=self._frontend_dir,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                )
             logger.info(f"Electron 已启动, PID={self._process.pid}")
             return {"running": True, "pid": self._process.pid, "message": "悬浮窗已启动"}
         except Exception as e:
