@@ -42,7 +42,7 @@
       </el-row>
 
       <el-form-item v-if="form.llm.provider !== 'ollama'" label="API Key">
-        <el-input v-model="form.llm.api_key" type="password" placeholder="sk-..." show-password />
+        <el-input v-model="form.llm.api_key" placeholder="sk-..." />
       </el-form-item>
 
       <el-form-item label="API 地址">
