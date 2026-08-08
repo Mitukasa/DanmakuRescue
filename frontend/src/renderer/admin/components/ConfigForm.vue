@@ -453,6 +453,6 @@ async function handleTestDouyin() {
 
 <style scoped>
 .config-form {
-  max-width: 900px;
+  max-width: 1200px;
 }
 </style>
