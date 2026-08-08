@@ -1,5 +1,11 @@
 import { app, BrowserWindow, ipcMain } from 'electron'
 import { createOverlayWindow } from './overlay-window'
+import { fileURLToPath } from 'url'
+import { dirname } from 'path'
+
+// ESM 兼容的 __dirname
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = dirname(__filename)
 
 let overlayWindow: BrowserWindow | null = null
 
