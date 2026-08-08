@@ -78,9 +78,11 @@
         <el-col :span="12">
           <el-form-item label="风格">
             <el-select v-model="form.reply.style" style="width: 100%">
-              <el-option value="口语化" label="口语化" />
+              <el-option value="自然" label="自然" />
               <el-option value="专业" label="专业" />
               <el-option value="幽默" label="幽默" />
+              <el-option value="热情" label="热情" />
+              <el-option value="简洁" label="简洁" />
             </el-select>
           </el-form-item>
         </el-col>
@@ -248,7 +250,7 @@ const emit = defineEmits<{
 
 const form = reactive<ConfigForm>({
   llm: { provider: 'deepseek', model: 'deepseek-chat', api_key: '', base_url: '', temperature: 0.3, max_tokens: 256 },
-  reply: { max_length: 50, style: '口语化' },
+  reply: { max_length: 50, style: '自然' },
   search: { enabled: true, engine: 'duckduckgo' },
   platforms: {
     bilibili: { enabled: false, room_id: 0 },

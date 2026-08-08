@@ -133,5 +133,68 @@
     "source": "search",
     "context": "（无搜索结果）",
     "created_at": "2026-08-08T09:04:13.769546+00:00"
+  },
+  {
+    "danmaku_id": "84bd0e94",
+    "danmaku_content": "测试",
+    "reply": "测试收到！有啥想问的尽管刷，我在这儿盯着呢！",
+    "intent": "CHITCHAT",
+    "source": "llm",
+    "context": "（闲聊，无需额外知识）",
+    "created_at": "2026-08-08T09:11:03.642114+00:00"
+  },
+  {
+    "danmaku_id": "d2549913",
+    "danmaku_content": "主播介绍下自己",
+    "reply": "嗨，我是你们的主播小X！爱唠嗑、爱打游戏，偶尔整活，今天想聊啥？弹幕走起！",
+    "intent": "CHITCHAT",
+    "source": "llm",
+    "context": "（闲聊，无需额外知识）",
+    "created_at": "2026-08-08T09:11:21.786006+00:00"
+  },
+  {
+    "danmaku_id": "e90cfa2b",
+    "danmaku_content": "主播我喜欢你",
+    "reply": "哈哈，谢谢喜欢！我也爱你们，弹幕刷起来！",
+    "intent": "CHITCHAT",
+    "source": "llm",
+    "context": "（闲聊，无需额外知识）",
+    "created_at": "2026-08-08T09:11:38.911710+00:00"
+  },
+  {
+    "danmaku_id": "ed2b7ce9",
+    "danmaku_content": "主播好幽默",
+    "reply": "哈哈，谢谢夸奖！我这幽默感是天生的，你们多刷点弹幕，我还能更逗！",
+    "intent": "CHITCHAT",
+    "source": "llm",
+    "context": "（闲聊，无需额外知识）",
+    "created_at": "2026-08-08T09:14:20.890512+00:00"
+  },
+  {
+    "danmaku_id": "d2549913",
+    "danmaku_content": "主播介绍下自己",
+    "reply": "大家好！我是你们的主播，平时就爱唠唠嗑、打打游戏，有啥想问的尽管刷弹幕，咱主打一个真实！",
+    "intent": "CHITCHAT",
+    "source": "llm",
+    "context": "（闲聊，无需额外知识）",
+    "created_at": "2026-08-08T09:14:49.118306+00:00"
+  },
+  {
+    "danmaku_id": "68a7715f",
+    "danmaku_content": "66",
+    "reply": "哈哈，66走起！感谢老铁支持，咱们接着唠！",
+    "intent": "CHITCHAT",
+    "source": "llm",
+    "context": "（闲聊，无需额外知识）",
+    "created_at": "2026-08-08T09:15:04.861600+00:00"
+  },
+  {
+    "danmaku_id": "2e52abca",
+    "danmaku_content": "1",
+    "reply": "哈哈，这弹幕有意思！咱接着唠，有啥想问的尽管刷，我在这儿盯着呢！",
+    "intent": "CHITCHAT",
+    "source": "llm",
+    "context": "（闲聊，无需额外知识）",
+    "created_at": "2026-08-08T09:15:12.300322+00:00"
   }
 ]

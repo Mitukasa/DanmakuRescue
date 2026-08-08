@@ -117,13 +117,25 @@ async def _process_single_danmaku(danmaku: Danmaku) -> ReplyResult:
     # Step 3: 调用 LLM 生成回复
     reply_cfg = get_reply_config()
     max_length = reply_cfg.get("max_length", 50)
-    reply_prompt_template = reply_cfg.get("prompt", "")
+    style = reply_cfg.get("style", "自然")
 
-    prompt = reply_prompt_template.replace("{danmaku}", danmaku.content)
-    prompt = prompt.replace("{max_length}", str(max_length))
-    prompt = prompt.replace("{context}", context)
+    # 构建 system prompt
+    system_prompt = f"""你是一个直播助手，帮主播快速回答观众弹幕。
+要求：
+- 简短直接，{max_length}字以内
+- 风格：{style}
+- 针对弹幕内容给出具体回答，不要说套话
+- 不要引导观众"刷弹幕"、"点关注"、"看评论区"
+- 不要说"根据搜索结果"、"根据资料"之类的话
+- 如果参考资料有相关信息，用这些信息回答
+- 如果没有相关信息，根据自己的知识简要回答
+- 直接给答案，不要加"亲"、"家人们"等称呼"""
 
-    system_prompt = f"你是直播助手。回复要简短（{max_length}字内），{reply_cfg.get('style', '口语化')}。不要说'根据搜索结果'之类的话。"
+    # 构建 user prompt
+    if context and context not in ["（无搜索结果）", "（闲聊，无需额外知识）"]:
+        prompt = f"观众弹幕：{danmaku.content}\n\n参考资料：\n{context}\n\n请直接回答观众的问题："
+    else:
+        prompt = f"观众弹幕：{danmaku.content}\n\n请简要回答："
 
     try:
         reply_text = await llm_service.chat(prompt, system_prompt, max_tokens=max_length * 2)
