@@ -2,25 +2,31 @@
 
 <div align="center">
 
-**Real-time AI Assistant for Live Streamers**
+**直播弹幕 AI 助手** / Real-time AI Assistant for Live Streamers
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-red.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
 [![Platform](https://img.shields.io/badge/platform-Windows%20|%20macOS%20|%20Linux-lightgrey.svg)]()
 
-[中文文档](#中文文档) | [English Docs](#english-documentation)
+[English Docs](#english-documentation)
 
 </div>
 
 ---
 
-## Demo / 演示
+## 演示 / Demo
 
 ![功能演示](screenshot.png)
 
+如上图所示：左侧显示实时弹幕，中间显示 AI 生成的回复，右侧显示弹幕详细信息。
+
 > As shown above: Left panel shows real-time danmaku, center shows AI-generated replies, right shows danmaku details.
->
-> 如上图所示：左侧显示实时弹幕，中间显示 AI 生成的回复，右侧显示弹幕详细信息。
+
+---
+
+## 联系 / Contact
+
+加入 QQ 群获取更新和技术支持：**1029467100**
 
 ---
 
@@ -66,7 +72,7 @@
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/yourusername/DanmakuRescue.git
+   git clone https://github.com/Mitukasa/DanmakuRescue.git
    cd DanmakuRescue
    ```
 
@@ -178,7 +184,14 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ### License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the GNU General Public License v3.0 - see the [LICENSE](LICENSE) file for details.
+
+**You must:**
+- Include the original copyright notice
+- Disclose source when distributing
+- State changes made to the code
+- License modifications under GPL-3.0
+- **Cannot use for commercial purposes**
 
 ---
 
@@ -210,7 +223,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 1. **克隆仓库：**
    ```bash
-   git clone https://github.com/yourusername/DanmakuRescue.git
+   git clone https://github.com/Mitukasa/DanmakuRescue.git
    cd DanmakuRescue
    ```
 
@@ -332,4 +345,11 @@ DanmakuRescue/
 
 ### 许可证
 
-本项目采用 MIT 许可证 - 详见 [LICENSE](LICENSE) 文件。
+本项目采用 GNU General Public License v3.0 (GPL-3.0) 许可证 - 详见 [LICENSE](LICENSE) 文件。
+
+**你必须：**
+- 保留原始版权声明
+- 分发时公开源代码
+- 说明对代码的修改
+- 修改后的代码同样使用 GPL-3.0 许可证
+- **不可用于商业用途**
