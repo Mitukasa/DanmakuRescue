@@ -2,354 +2,130 @@
 
 <div align="center">
 
-**直播弹幕 AI 助手** / Real-time AI Assistant for Live Streamers
+**直播弹幕 AI 助手**
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-red.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
-[![Platform](https://img.shields.io/badge/platform-Windows%20|%20macOS%20|%20Linux-lightgrey.svg)]()
-
-[English Docs](#english-documentation)
 
 </div>
 
 ---
 
-## 演示 / Demo
+## 简介
+
+DanmakuRescue 是一款为直播场景设计的 AI 辅助工具。当观众在弹幕中提问，而主播一时答不上来时，它可以实时生成简洁的回复，显示在悬浮窗中供主播参考。
+
+工作流程很简单：系统实时获取直播间弹幕，智能识别观众的问题类型，从你的产品资料库或互联网中检索相关信息，然后由大模型生成自然的回复。整个过程在秒级内完成。
+
+## 截图
 
 ![功能演示](screenshot.png)
 
-如上图所示：左侧显示实时弹幕，中间显示 AI 生成的回复，右侧显示弹幕详细信息。
+左侧为实时弹幕列表，中间为 AI 生成的回复，右侧为弹幕详情。
 
-> As shown above: Left panel shows real-time danmaku, center shows AI-generated replies, right shows danmaku details.
+## 功能
 
----
+### 已完成
 
-## 联系 / Contact
+- **B站弹幕实时获取** — 通过 blivedm 直连 B站直播间
+- **智能意图识别** — 自动区分产品问题、通用知识、闲聊
+- **RAG 知识库** — 上传产品说明书、FAQ 等文档，支持 PDF、TXT 格式，自动分段与向量化
+- **联网搜索** — 知识库没有的内容自动通过 DuckDuckGo 联网补充
+- **AI 回复生成** — 支持 DeepSeek、OpenAI、通义千问等主流模型
+- **悬浮窗 UI** — 可勾选弹幕、批量生成回复
+- **多风格回复** — 自然、专业、幽默、自定义提示词
 
-加入 QQ 群获取更新和技术支持：**1029467100**
+### 待完善
 
----
+- **透明悬浮窗** — 当前为不透明窗口，后续将实现半透明亚克力效果
+- **抖音弹幕获取** — 代码已编写，基于 protobuf 协议直连，待充分测试
+- **视频号弹幕获取** — 同上
+- **多主播支持** — 多人协作场景
+- **数据统计** — 回答命中率、高频问题排行等
 
-## English Documentation
+## 快速开始
 
-### Overview
-
-**DanmakuRescue** is an open-source real-time AI assistant tool designed for live streamers. It automatically captures live chat messages, intelligently identifies questions, retrieves relevant knowledge from your product database or the web, and generates concise, natural replies displayed in a transparent overlay window.
-
-### Features
-
-- 🎯 **Multi-Platform Support** — Bilibili (stable), Douyin & WeChat Video (beta)
--  **Smart Intent Recognition** — Automatically categorizes messages as Product Questions, General Knowledge, or Chit-chat
-- 📚 **RAG Knowledge Base** — Upload product manuals, FAQs, and documents for AI retrieval
--  **Web Search** — Automatically searches the web when answers aren't in the knowledge base
-- 💬 **AI Reply Generation** — Generates concise, natural replies using DeepSeek and other LLMs
-- 🖥️ **Transparent Overlay** — Always-on-top transparent window that doesn't obstruct the stream
-- 🎨 **Multiple Styles** — Natural, Professional, Humorous, and Custom reply styles
-
-### Tech Stack
-
-**Backend:**
-- Python 3.10+
-- FastAPI
-- ChromaDB (Vector Database)
-- OpenAI SDK (LLM Integration)
-
-**Frontend:**
-- Electron
-- Vue 3 + TypeScript
-- Element Plus UI
-- Vite
-
-### Quick Start
-
-#### Prerequisites
-
-- Python 3.10 or higher
-- Node.js 18 or higher
-- A DeepSeek API key ([Get one here](https://platform.deepseek.com/))
-
-#### Installation
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/Mitukasa/DanmakuRescue.git
-   cd DanmakuRescue
-   ```
-
-2. **Install backend dependencies:**
-   ```bash
-   cd backend
-   pip install -r requirements.txt
-   ```
-
-3. **Install frontend dependencies:**
-   ```bash
-   cd frontend
-   npm install
-   ```
-
-4. **Configure your API key:**
-   ```bash
-   cp config/settings.yaml.example config/settings.yaml
-   ```
-   
-   Edit `config/settings.yaml`:
-   ```yaml
-   llm:
-     provider: deepseek
-     api_key: "your-api-key-here"
-     model: deepseek-chat
-   ```
-
-#### Usage
-
-1. **Start the backend:**
-   ```bash
-   cd backend
-   python run.py
-   ```
-
-2. **Start the web dashboard (new terminal):**
-   ```bash
-   cd frontend
-   npm run dev
-   ```
-
-3. **Start the overlay window (new terminal):**
-   ```bash
-   cd frontend
-   npm run electron:dev
-   ```
-
-4. **Open the dashboard** at http://127.0.0.1:3000
-
-5. **Configure your live room** in Dashboard → Platform Settings → Enter room number
-
-6. **Upload knowledge base** (optional) in Knowledge Management → Upload product documents
-
-7. **Use the overlay:** Select danmaku → Click "Generate Reply" → AI generates responses
-
-### Project Structure
-
-```
-DanmakuRescue/
-── backend/              # Python FastAPI backend
-│   ├── app/
-│   │   ├── main.py       # FastAPI entry point
-│   │   ├── config.py     # Configuration management
-│   │   ├── models/       # Data models
-│   │   ├── services/     # Business logic
-│   │   │   ├── llm_service.py        # LLM integration
-│   │   │   ├── intent_service.py     # Intent classification
-│   │   │   ├── rag_service.py        # RAG retrieval
-│   │   │   ├── danmaku_service.py    # Danmaku capture
-│   │   │   └── search_service.py     # Web search
-│   │   └── routers/      # API endpoints
-│   └── requirements.txt
-│
-├── frontend/             # Electron + Vue 3 frontend
-│   ├── src/
-│   │   ├── main/         # Electron main process
-│   │   └── renderer/     # Renderer process
-│   │       ├── overlay/  # Transparent overlay window
-│   │       ── admin/    # Web dashboard
-│   ── package.json
-│
-├── config/               # Configuration files
-│   └── settings.yaml.example
-│
-└── README.md
-```
-
-### Configuration
-
-See `config/settings.yaml.example` for all available options.
-
-### Roadmap
-
-- [x] Bilibili danmaku capture
-- [x] Intent recognition
-- [x] RAG knowledge base retrieval
-- [x] Web search integration
-- [x] AI reply generation
-- [x] Transparent overlay UI
-- [ ] Douyin danmaku capture
-- [ ] WeChat Video danmaku capture
-- [ ] Multi-streamer support
-- [ ] Analytics dashboard
-
-### Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-### License
-
-This project is licensed under the GNU General Public License v3.0 - see the [LICENSE](LICENSE) file for details.
-
-**You must:**
-- Include the original copyright notice
-- Disclose source when distributing
-- State changes made to the code
-- License modifications under GPL-3.0
-- **Cannot use for commercial purposes**
-
----
-
-## 中文文档
-
-### 项目简介
-
-**DanmakuRescue（弹幕救场）** 是一款开源的实时 AI 直播助手工具。它能自动获取直播间弹幕，智能识别观众问题，从产品知识库或互联网中检索相关信息，并生成简洁自然的回复，通过透明悬浮窗展示给主播。
-
-### 功能特性
-
-- 🎯 **多平台支持** — B站（稳定）、抖音、视频号（测试中）
-- 🧠 **智能意图识别** — 自动区分产品问题、通用知识、闲聊
-- 📚 **RAG 知识库** — 上传产品说明书、FAQ 等文档，AI 智能检索
-- 🔍 **联网搜索** — 知识库没有的内容自动联网搜索补充
-- 💬 **AI 回复生成** — 基于 DeepSeek 等大模型生成自然回复
-- ️ **透明悬浮窗** — 始终置顶的透明窗口，不影响直播画面
-- 🎨 **多风格支持** — 自然、专业、幽默、自定义等多种回复风格
-
-### 快速开始
-
-#### 前置要求
+### 环境要求
 
 - Python 3.10 或更高版本
 - Node.js 18 或更高版本
-- DeepSeek API Key（[点击获取](https://platform.deepseek.com/)）
+- DeepSeek API Key（[点击申请](https://platform.deepseek.com/)）
 
-#### 安装步骤
+### 安装
 
-1. **克隆仓库：**
-   ```bash
-   git clone https://github.com/Mitukasa/DanmakuRescue.git
-   cd DanmakuRescue
-   ```
+```bash
+git clone https://github.com/Mitukasa/DanmakuRescue.git
+cd DanmakuRescue
 
-2. **安装后端依赖：**
-   ```bash
-   cd backend
-   pip install -r requirements.txt
-   ```
+# 后端依赖
+cd backend
+pip install -r requirements.txt
 
-3. **安装前端依赖：**
-   ```bash
-   cd frontend
-   npm install
-   ```
+# 前端依赖
+cd ../frontend
+npm install
+```
 
-4. **配置 API Key：**
-   ```bash
-   cp config/settings.yaml.example config/settings.yaml
-   ```
-   
-   编辑 `config/settings.yaml`：
-   ```yaml
-   llm:
-     provider: deepseek
-     api_key: "你的API Key"
-     model: deepseek-chat
-   ```
+### 配置
 
-#### 使用教程
+```bash
+cp config/settings.yaml.example config/settings.yaml
+```
 
-1. **启动后端：**
-   ```bash
-   cd backend
-   python run.py
-   ```
+编辑 `config/settings.yaml`，填写你的 API Key：
 
-2. **启动 Web 后台（新窗口）：**
-   ```bash
-   cd frontend
-   npm run dev
-   ```
+```yaml
+llm:
+  provider: deepseek
+  api_key: "sk-xxxxxxxx"
+  model: deepseek-chat
+```
 
-3. **启动悬浮窗（新窗口）：**
-   ```bash
-   cd frontend
-   npm run electron:dev
-   ```
+### 启动
 
-4. **打开后台界面** http://127.0.0.1:3000
+需要同时运行三个进程：
 
-5. **配置直播间**：系统配置 → 平台配置 → 填写房间号
+```bash
+# 终端 1：后端 API 服务
+cd backend
+python run.py
 
-6. **上传知识库**（可选）：知识库管理 → 上传产品资料
+# 终端 2：Web 管理后台
+cd frontend
+npm run dev
 
-7. **使用悬浮窗**：勾选弹幕 → 点击「生成回复」→ AI 生成回复
+# 终端 3：悬浮窗
+cd frontend
+npm run electron:dev
+```
 
-### 技术栈
+启动后打开 http://127.0.0.1:3000 进入 Web 后台，配置直播间号，上传产品资料（可选），即可开始使用。
 
-**后端：**
-- Python 3.10+
-- FastAPI
-- ChromaDB (向量数据库)
-- OpenAI SDK (LLM 调用)
+## 技术栈
 
-**前端：**
-- Electron
-- Vue 3 + TypeScript
-- Element Plus UI
-- Vite
+- 后端：Python / FastAPI / ChromaDB / OpenAI SDK
+- 前端：Electron / Vue 3 / TypeScript / Element Plus
 
-### 项目结构
+## 项目结构
 
 ```
 DanmakuRescue/
-├── backend/              # Python FastAPI 后端
-│   ├── app/
-│   │   ├── main.py       # FastAPI 入口
-│   │   ├── config.py     # 配置管理
-│   │   ├── models/       # 数据模型
-│   │   ├── services/     # 业务服务
-│   │   │   ├── llm_service.py        # LLM 调用
-│   │   │   ├── intent_service.py     # 意图识别
-│   │   │   ├── rag_service.py        # RAG 检索
-│   │   │   ├── danmaku_service.py    # 弹幕获取
-│   │   │   └── search_service.py     # 联网搜索
-│   │   └── routers/      # API 路由
-│   └── requirements.txt
-│
-├── frontend/             # Electron + Vue 3 前端
-│   ├── src/
-│   │   ├── main/         # Electron 主进程
-│   │   └── renderer/     # 渲染进程
-│   │       ├── overlay/  # 透明悬浮窗
-│   │       └── admin/    # Web 后台
-│   └── package.json
-│
-├── config/               # 配置文件
-│   └── settings.yaml.example
-│
-└── README.md
+├── backend/              # Python 后端
+│   └── app/
+│       ├── services/     # 业务逻辑（LLM、意图识别、RAG、弹幕获取、搜索）
+│       └── routers/      # API 路由
+├── frontend/             # Electron 前端
+│   ── src/renderer/
+│       ├── overlay/      # 悬浮窗
+│       └── admin/        # Web 后台
+├── config/               # 配置模板
+└── LICENSE
 ```
 
-### 开发计划
+## 许可证
 
-- [x] B站弹幕获取
-- [x] 意图识别
-- [x] RAG 知识库检索
-- [x] 联网搜索
-- [x] AI 回复生成
-- [x] 悬浮窗 UI
-- [ ] 抖音弹幕获取
-- [ ] 视频号弹幕获取
-- [ ] 多主播支持
-- [ ] 数据统计
+本项目采用 GPL-3.0 许可证。允许自由使用、修改和分发，但修改后的代码必须同样开源，且不得用于商业用途。详见 [LICENSE](LICENSE) 文件。
 
-### 贡献
+## 交流
 
-欢迎提交 Issue 和 Pull Request！
-
-### 许可证
-
-本项目采用 GNU General Public License v3.0 (GPL-3.0) 许可证 - 详见 [LICENSE](LICENSE) 文件。
-
-**你必须：**
-- 保留原始版权声明
-- 分发时公开源代码
-- 说明对代码的修改
-- 修改后的代码同样使用 GPL-3.0 许可证
-- **不可用于商业用途**
+欢迎加入 QQ 群 **1029467100**。无论是反馈问题、提出建议，还是想参与开发，都非常欢迎。感谢每一位关注这个项目的朋友。
