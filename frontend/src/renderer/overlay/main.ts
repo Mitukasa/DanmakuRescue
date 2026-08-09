@@ -64,7 +64,11 @@ statusBar.onGenerate(async () => {
       body: JSON.stringify({ danmaku_list: selectedDanmakus }),
     })
     const data = await res.json()
-    if (data.success) {
+    if (data.success && data.data) {
+      // 直接从响应中显示回复
+      for (const reply of data.data) {
+        replyPanel.addReply(reply)
+      }
       // 清除勾选状态
       danmakuList.clearSelection()
     }
