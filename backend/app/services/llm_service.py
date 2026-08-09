@@ -55,8 +55,14 @@ class LLMService:
     def _is_ollama(self) -> bool:
         """检查是否使用 Ollama"""
         cfg = self._config
+        provider = cfg.get("provider", "")
         base_url = cfg.get("base_url", "")
-        return "localhost" in base_url or "127.0.0.1" in base_url
+        # provider 明确是 ollama，或者 base_url 指向本地且 provider 不是其他云服务商
+        if provider.lower() == "ollama":
+            return True
+        if ("localhost" in base_url or "127.0.0.1" in base_url) and provider.lower() not in ("deepseek", "openai", "qwen"):
+            return True
+        return False
 
     async def _call_ollama_native(
         self,
