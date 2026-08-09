@@ -8,6 +8,7 @@ import json
 import logging
 from typing import Any, Optional
 
+import httpx
 from openai import AsyncOpenAI, APIError, APIConnectionError
 
 from app.config import get_llm_config
@@ -23,7 +24,7 @@ class LLMService:
     - DeepSeek
     - Qwen (通义千问)
     - OpenAI
-    - Ollama (本地)
+    - Ollama (本地) - 使用原生 API
     - 其他兼容接口
     """
 
@@ -51,6 +52,53 @@ class LLMService:
         """重新加载配置并重建客户端"""
         self._refresh_client()
 
+    def _is_ollama(self) -> bool:
+        """检查是否使用 Ollama"""
+        cfg = self._config
+        base_url = cfg.get("base_url", "")
+        return "localhost" in base_url or "127.0.0.1" in base_url
+
+    async def _call_ollama_native(
+        self,
+        prompt: str,
+        system_prompt: Optional[str] = None,
+        temperature: Optional[float] = None,
+        max_tokens: Optional[int] = None,
+    ) -> str:
+        """使用 Ollama 原生 API 调用"""
+        cfg = self._config
+        model = cfg.get("model", "qwen3:8b")
+        base_url = cfg.get("base_url", "http://localhost:11434")
+        temp = temperature if temperature is not None else cfg.get("temperature", 0.3)
+        tokens = max_tokens if max_tokens is not None else cfg.get("max_tokens", 100)
+
+        messages = []
+        if system_prompt:
+            messages.append({"role": "system", "content": system_prompt})
+        messages.append({"role": "user", "content": prompt})
+
+        # Ollama 原生 API 端点
+        url = base_url.rstrip("/") + "/api/chat"
+        payload = {
+            "model": model,
+            "messages": messages,
+            "stream": False,
+            "think": False,  # 关闭思考模式
+            "options": {
+                "temperature": temp,
+                "num_predict": tokens,
+            }
+        }
+
+        async with httpx.AsyncClient(timeout=60.0) as client:
+            response = await client.post(url, json=payload)
+            response.raise_for_status()
+            data = response.json()
+
+        content = data.get("message", {}).get("content", "")
+        logger.debug(f"Ollama 响应 (model={model}): {content[:100]}...")
+        return content.strip()
+
     async def chat(
         self,
         prompt: str,
@@ -60,19 +108,15 @@ class LLMService:
     ) -> str:
         """
         发送单轮对话请求，返回文本响应。
-
-        Args:
-            prompt: 用户输入
-            system_prompt: 系统提示词
-            temperature: 温度（覆盖配置）
-            max_tokens: 最大 token 数（覆盖配置）
-
-        Returns:
-            LLM 回复文本
         """
         if not self._client:
             self._refresh_client()
 
+        # Ollama 使用原生 API
+        if self._is_ollama():
+            return await self._call_ollama_native(prompt, system_prompt, temperature, max_tokens)
+
+        # 其他模型使用 OpenAI 兼容 API
         cfg = self._config
         model = cfg.get("model", "deepseek-chat")
         temp = temperature if temperature is not None else cfg.get("temperature", 0.3)
@@ -84,29 +128,14 @@ class LLMService:
         messages.append({"role": "user", "content": prompt})
 
         try:
-            # 构建请求参数
-            create_params = {
-                "model": model,
-                "messages": messages,
-                "temperature": temp,
-                "max_tokens": tokens,
-            }
-
-            # 对于 Ollama 的 qwen3 模型，关闭思考模式
-            if "qwen3" in model.lower() and ("localhost" in cfg.get("base_url", "") or "127.0.0.1" in cfg.get("base_url", "")):
-                create_params["extra_body"] = {"think": False}
-
-            response = await self._client.chat.completions.create(**create_params)
+            response = await self._client.chat.completions.create(
+                model=model,
+                messages=messages,
+                temperature=temp,
+                max_tokens=tokens,
+            )
             choice = response.choices[0]
             content = choice.message.content or ""
-
-            # 兼容推理模型：content 为空时从 reasoning_content 提取
-            if not content.strip():
-                reasoning = getattr(choice.message, 'reasoning_content', None) or ""
-                if reasoning.strip():
-                    logger.info(f"模型 {model} content 为空，使用 reasoning_content")
-                    content = reasoning
-
             logger.debug(f"LLM 响应 (model={model}): {content[:100]}...")
             return content.strip()
 
