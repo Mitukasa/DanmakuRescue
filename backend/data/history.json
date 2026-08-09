@@ -412,5 +412,50 @@
     "source": "llm",
     "context": "（闲聊，无需额外知识）",
     "created_at": "2026-08-09T03:15:07.240622+00:00"
+  },
+  {
+    "danmaku_id": "d766d65d",
+    "danmaku_content": "测试",
+    "reply": "测试收到，没问题！",
+    "intent": "CHITCHAT",
+    "source": "llm",
+    "context": "（闲聊，无需额外知识）",
+    "created_at": "2026-08-09T04:13:52.118301+00:00"
+  },
+  {
+    "danmaku_id": "f6d8ff08",
+    "danmaku_content": "主播介绍下自己",
+    "reply": "",
+    "intent": "CHITCHAT",
+    "source": "llm",
+    "context": "（闲聊，无需额外知识）",
+    "created_at": "2026-08-09T04:14:06.814133+00:00"
+  },
+  {
+    "danmaku_id": "test1",
+    "danmaku_content": "主播介绍下自己",
+    "reply": "大家好，我是主播阿杰，平时爱打游戏、聊聊天，今天有空陪大家唠嗑，有啥想问的尽管发！",
+    "intent": "CHITCHAT",
+    "source": "llm",
+    "context": "（闲聊，无需额外知识）",
+    "created_at": "2026-08-09T04:16:43.937095+00:00"
+  },
+  {
+    "danmaku_id": "0bfcfd9c",
+    "danmaku_content": "测试",
+    "reply": "测试收到，画面声音都正常！",
+    "intent": "CHITCHAT",
+    "source": "llm",
+    "context": "（闲聊，无需额外知识）",
+    "created_at": "2026-08-09T04:21:10.059594+00:00"
+  },
+  {
+    "danmaku_id": "661e095b",
+    "danmaku_content": "主播介绍下自己",
+    "reply": "",
+    "intent": "CHITCHAT",
+    "source": "llm",
+    "context": "（闲聊，无需额外知识）",
+    "created_at": "2026-08-09T04:21:26.695306+00:00"
   }
 ]

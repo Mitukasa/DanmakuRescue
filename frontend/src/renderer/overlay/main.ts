@@ -54,6 +54,7 @@ danmakuList.setSelectChangeCallback((ids) => {
 // ============ 按钮事件 ============
 statusBar.onGenerate(async () => {
   const selectedDanmakus = danmakuList.getSelectedDanmaus()
+  console.log('[生成回复] 选中的弹幕:', selectedDanmakus)
   if (selectedDanmakus.length === 0) return
 
   // 发送选中弹幕到后端生成回复
@@ -64,9 +65,11 @@ statusBar.onGenerate(async () => {
       body: JSON.stringify({ danmaku_list: selectedDanmakus }),
     })
     const data = await res.json()
+    console.log('[生成回复] 后端响应:', data)
     if (data.success && data.data) {
       // 直接从响应中显示回复
       for (const reply of data.data) {
+        console.log('[生成回复] 添加回复:', reply)
         replyPanel.addReply(reply)
       }
       // 清除勾选状态
