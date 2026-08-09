@@ -358,5 +358,59 @@
     "source": "search",
     "context": "（无搜索结果）",
     "created_at": "2026-08-09T02:17:01.493996+00:00"
+  },
+  {
+    "danmaku_id": "9e016f12",
+    "danmaku_content": "主播介绍下自己",
+    "reply": "我们需要回答观众弹幕“主播介绍下自己”，要求简短直接，口语化，50字以内，不要套话，不要引导。需要根据参考资料？没有参考资料。所以自己知识简要回答。作为直播助手，帮主播回答，所以以主播口吻。内容：介绍自己，比如“我是XX，主要播XX，喜欢XX”等。但不知道主播具体信息，所以可以给个模板或通用回答。但要求具体回答，可能应该假设主播身份",
+    "intent": "CHITCHAT",
+    "source": "llm",
+    "context": "（闲聊，无需额外知识）",
+    "created_at": "2026-08-09T02:35:14.363138+00:00"
+  },
+  {
+    "danmaku_id": "e817a116",
+    "danmaku_content": "主播介绍下自己",
+    "reply": "我们需要回答观众弹幕“主播介绍下自己”，要求简短直接，口语化，50字以内，不要套话，不要引导。根据参考资料？没有提供参考资料。就根据自己知识？我是直播助手，但这里主播是用户？其实我是助手，要帮主播回答，所以应该以主播口吻介绍？也许是让助手模拟主播介绍自己？弹幕问“主播介绍下自己”，所以回答应该以主播身份，或者助手直接说“我？”但",
+    "intent": "CHITCHAT",
+    "source": "llm",
+    "context": "（闲聊，无需额外知识）",
+    "created_at": "2026-08-09T02:40:25.512017+00:00"
+  },
+  {
+    "danmaku_id": "test1",
+    "danmaku_content": "hello",
+    "reply": "Hello！欢迎来直播间玩～",
+    "intent": "CHITCHAT",
+    "source": "llm",
+    "context": "（闲聊，无需额外知识）",
+    "created_at": "2026-08-09T02:45:28.693266+00:00"
+  },
+  {
+    "danmaku_id": "c92121bd",
+    "danmaku_content": "主播介绍下自己",
+    "reply": "",
+    "intent": "CHITCHAT",
+    "source": "llm",
+    "context": "（闲聊，无需额外知识）",
+    "created_at": "2026-08-09T03:10:12.582081+00:00"
+  },
+  {
+    "danmaku_id": "test1",
+    "danmaku_content": "hello",
+    "reply": "hello！欢迎来直播间玩～",
+    "intent": "CHITCHAT",
+    "source": "llm",
+    "context": "（闲聊，无需额外知识）",
+    "created_at": "2026-08-09T03:14:17.649533+00:00"
+  },
+  {
+    "danmaku_id": "test2",
+    "danmaku_content": "主播介绍下自己",
+    "reply": "",
+    "intent": "CHITCHAT",
+    "source": "llm",
+    "context": "（闲聊，无需额外知识）",
+    "created_at": "2026-08-09T03:15:07.240622+00:00"
   }
 ]

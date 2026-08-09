@@ -164,7 +164,8 @@ class LLMService:
         发送请求并期望 JSON 格式响应。
         自动解析 LLM 返回的 JSON。
         """
-        raw = await self.chat(prompt, system_prompt)
+        # JSON 响应需要更多 token（思考+JSON输出）
+        raw = await self.chat(prompt, system_prompt, max_tokens=300)
 
         # 尝试提取 JSON（LLM 可能返回 ```json ... ```）
         text = raw.strip()
@@ -178,6 +179,10 @@ class LLMService:
                 lines = lines[:-1]
             text = "\n".join(lines)
 
+        # 处理双花括号 {{...}} → {...}
+        if text.startswith("{{") and text.endswith("}}"):
+            text = text[1:-1]  # 去掉外层一个花括号
+
         try:
             return json.loads(text)
         except json.JSONDecodeError:
@@ -185,8 +190,12 @@ class LLMService:
             start = text.find("{")
             end = text.rfind("}")
             if start != -1 and end != -1 and end > start:
+                json_text = text[start:end + 1]
+                # 再次处理双花括号
+                if json_text.startswith("{{") and json_text.endswith("}}"):
+                    json_text = json_text[1:-1]
                 try:
-                    return json.loads(text[start:end + 1])
+                    return json.loads(json_text)
                 except json.JSONDecodeError:
                     pass
             logger.warning(f"LLM 返回非 JSON 内容: {raw[:200]}")

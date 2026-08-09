@@ -158,7 +158,8 @@ async def _process_single_danmaku(danmaku: Danmaku) -> ReplyResult:
 
     trace("开始调用 LLM")
     try:
-        reply_text = await llm_service.chat(prompt, system_prompt, max_tokens=max_length * 2)
+        # 推理模型需要更多 token（思考+回复），给 3 倍余量
+        reply_text = await llm_service.chat(prompt, system_prompt, max_tokens=max_length * 3)
         trace(f"LLM 回复完成: {len(reply_text)} 字")
     except Exception as e:
         logger.error(f"LLM 生成回复失败: {e}")
