@@ -1,138 +1,287 @@
-# DanmakuRescue - 直播弹幕 AI 助手
+# DanmakuRescue
 
-直播时遇到不会回答的弹幕？DanmakuRescue 帮你实时生成回复！
+<div align="center">
 
-## 功能演示
+**Real-time AI Assistant for Live Streamers**
+
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Platform](https://img.shields.io/badge/platform-Windows%20|%20macOS%20|%20Linux-lightgrey.svg)]()
+
+[中文文档](#中文文档) | [English Docs](#english-documentation)
+
+</div>
+
+---
+
+## Demo / 演示
 
 ![功能演示](screenshot.png)
 
-如上图所示：
-- **左侧**：实时弹幕列表，显示观众发送的弹幕
-- **中间**：AI 智能回复，根据弹幕内容自动生成回复
-- **右侧**：弹幕详细信息，包括来源平台、用户名等
+> As shown above: Left panel shows real-time danmaku, center shows AI-generated replies, right shows danmaku details.
+>
+> 如上图所示：左侧显示实时弹幕，中间显示 AI 生成的回复，右侧显示弹幕详细信息。
 
-**工作流程**：
-1. 系统实时获取直播间弹幕
-2. 主播勾选需要回答的弹幕
-3. AI 分析弹幕意图，从知识库或联网搜索获取信息
-4. 生成自然、简短的回复显示在悬浮窗中
-5. 主播参考回复，用自己的语言回答观众
+---
 
-## 功能特性
+## English Documentation
 
-- **实时弹幕获取** - 支持 B站、抖音、视频号等多平台
-- **智能意图识别** - 自动区分产品问题、通用问题、闲聊
-- **知识库检索** - 上传产品资料，RAG 智能检索
-- **联网搜索** - 知识库没有的内容自动联网搜索
-- **AI 回复生成** - 基于 DeepSeek 等大模型生成自然回复
-- **悬浮窗显示** - 透明悬浮窗，不影响直播画面
-- **多风格支持** - 自然、专业、幽默等多种回复风格
+### Overview
 
-## 快速开始
+**DanmakuRescue** is an open-source real-time AI assistant tool designed for live streamers. It automatically captures live chat messages, intelligently identifies questions, retrieves relevant knowledge from your product database or the web, and generates concise, natural replies displayed in a transparent overlay window.
 
-### 1. 安装依赖
+### Features
+
+- 🎯 **Multi-Platform Support** — Bilibili (stable), Douyin & WeChat Video (beta)
+-  **Smart Intent Recognition** — Automatically categorizes messages as Product Questions, General Knowledge, or Chit-chat
+- 📚 **RAG Knowledge Base** — Upload product manuals, FAQs, and documents for AI retrieval
+-  **Web Search** — Automatically searches the web when answers aren't in the knowledge base
+- 💬 **AI Reply Generation** — Generates concise, natural replies using DeepSeek and other LLMs
+- 🖥️ **Transparent Overlay** — Always-on-top transparent window that doesn't obstruct the stream
+- 🎨 **Multiple Styles** — Natural, Professional, Humorous, and Custom reply styles
+
+### Tech Stack
+
+**Backend:**
+- Python 3.10+
+- FastAPI
+- ChromaDB (Vector Database)
+- OpenAI SDK (LLM Integration)
+
+**Frontend:**
+- Electron
+- Vue 3 + TypeScript
+- Element Plus UI
+- Vite
+
+### Quick Start
+
+#### Prerequisites
+
+- Python 3.10 or higher
+- Node.js 18 or higher
+- A DeepSeek API key ([Get one here](https://platform.deepseek.com/))
+
+#### Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/yourusername/DanmakuRescue.git
+   cd DanmakuRescue
+   ```
+
+2. **Install backend dependencies:**
+   ```bash
+   cd backend
+   pip install -r requirements.txt
+   ```
+
+3. **Install frontend dependencies:**
+   ```bash
+   cd frontend
+   npm install
+   ```
+
+4. **Configure your API key:**
+   ```bash
+   cp config/settings.yaml.example config/settings.yaml
+   ```
+   
+   Edit `config/settings.yaml`:
+   ```yaml
+   llm:
+     provider: deepseek
+     api_key: "your-api-key-here"
+     model: deepseek-chat
+   ```
+
+#### Usage
+
+1. **Start the backend:**
+   ```bash
+   cd backend
+   python run.py
+   ```
+
+2. **Start the web dashboard (new terminal):**
+   ```bash
+   cd frontend
+   npm run dev
+   ```
+
+3. **Start the overlay window (new terminal):**
+   ```bash
+   cd frontend
+   npm run electron:dev
+   ```
+
+4. **Open the dashboard** at http://127.0.0.1:3000
+
+5. **Configure your live room** in Dashboard → Platform Settings → Enter room number
+
+6. **Upload knowledge base** (optional) in Knowledge Management → Upload product documents
+
+7. **Use the overlay:** Select danmaku → Click "Generate Reply" → AI generates responses
+
+### Project Structure
+
+```
+DanmakuRescue/
+── backend/              # Python FastAPI backend
+│   ├── app/
+│   │   ├── main.py       # FastAPI entry point
+│   │   ├── config.py     # Configuration management
+│   │   ├── models/       # Data models
+│   │   ├── services/     # Business logic
+│   │   │   ├── llm_service.py        # LLM integration
+│   │   │   ├── intent_service.py     # Intent classification
+│   │   │   ├── rag_service.py        # RAG retrieval
+│   │   │   ├── danmaku_service.py    # Danmaku capture
+│   │   │   └── search_service.py     # Web search
+│   │   └── routers/      # API endpoints
+│   └── requirements.txt
+│
+├── frontend/             # Electron + Vue 3 frontend
+│   ├── src/
+│   │   ├── main/         # Electron main process
+│   │   └── renderer/     # Renderer process
+│   │       ├── overlay/  # Transparent overlay window
+│   │       ── admin/    # Web dashboard
+│   ── package.json
+│
+├── config/               # Configuration files
+│   └── settings.yaml.example
+│
+└── README.md
+```
+
+### Configuration
+
+See `config/settings.yaml.example` for all available options.
+
+### Roadmap
+
+- [x] Bilibili danmaku capture
+- [x] Intent recognition
+- [x] RAG knowledge base retrieval
+- [x] Web search integration
+- [x] AI reply generation
+- [x] Transparent overlay UI
+- [ ] Douyin danmaku capture
+- [ ] WeChat Video danmaku capture
+- [ ] Multi-streamer support
+- [ ] Analytics dashboard
+
+### Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+### License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+## 中文文档
+
+### 项目简介
+
+**DanmakuRescue（弹幕救场）** 是一款开源的实时 AI 直播助手工具。它能自动获取直播间弹幕，智能识别观众问题，从产品知识库或互联网中检索相关信息，并生成简洁自然的回复，通过透明悬浮窗展示给主播。
+
+### 功能特性
+
+- 🎯 **多平台支持** — B站（稳定）、抖音、视频号（测试中）
+- 🧠 **智能意图识别** — 自动区分产品问题、通用知识、闲聊
+- 📚 **RAG 知识库** — 上传产品说明书、FAQ 等文档，AI 智能检索
+- 🔍 **联网搜索** — 知识库没有的内容自动联网搜索补充
+- 💬 **AI 回复生成** — 基于 DeepSeek 等大模型生成自然回复
+- ️ **透明悬浮窗** — 始终置顶的透明窗口，不影响直播画面
+- 🎨 **多风格支持** — 自然、专业、幽默、自定义等多种回复风格
+
+### 快速开始
+
+#### 前置要求
+
+- Python 3.10 或更高版本
+- Node.js 18 或更高版本
+- DeepSeek API Key（[点击获取](https://platform.deepseek.com/)）
+
+#### 安装步骤
+
+1. **克隆仓库：**
+   ```bash
+   git clone https://github.com/yourusername/DanmakuRescue.git
+   cd DanmakuRescue
+   ```
+
+2. **安装后端依赖：**
+   ```bash
+   cd backend
+   pip install -r requirements.txt
+   ```
+
+3. **安装前端依赖：**
+   ```bash
+   cd frontend
+   npm install
+   ```
+
+4. **配置 API Key：**
+   ```bash
+   cp config/settings.yaml.example config/settings.yaml
+   ```
+   
+   编辑 `config/settings.yaml`：
+   ```yaml
+   llm:
+     provider: deepseek
+     api_key: "你的API Key"
+     model: deepseek-chat
+   ```
+
+#### 使用教程
+
+1. **启动后端：**
+   ```bash
+   cd backend
+   python run.py
+   ```
+
+2. **启动 Web 后台（新窗口）：**
+   ```bash
+   cd frontend
+   npm run dev
+   ```
+
+3. **启动悬浮窗（新窗口）：**
+   ```bash
+   cd frontend
+   npm run electron:dev
+   ```
+
+4. **打开后台界面** http://127.0.0.1:3000
+
+5. **配置直播间**：系统配置 → 平台配置 → 填写房间号
+
+6. **上传知识库**（可选）：知识库管理 → 上传产品资料
+
+7. **使用悬浮窗**：勾选弹幕 → 点击「生成回复」→ AI 生成回复
+
+### 技术栈
 
 **后端：**
-```bash
-cd backend
-pip install -r requirements.txt
-```
+- Python 3.10+
+- FastAPI
+- ChromaDB (向量数据库)
+- OpenAI SDK (LLM 调用)
 
 **前端：**
-```bash
-cd frontend
-npm install
-```
+- Electron
+- Vue 3 + TypeScript
+- Element Plus UI
+- Vite
 
-### 2. 配置
-
-复制配置模板并填写你的 API Key：
-
-```bash
-cp config/settings.yaml.example config/settings.yaml
-```
-
-编辑 `config/settings.yaml`：
-
-```yaml
-llm:
-  provider: deepseek        # 支持 deepseek / openai / qwen
-  api_key: "your-api-key"   # 填写你的 API Key
-  model: deepseek-chat      # 推荐 deepseek-chat
-```
-
-### 3. 启动
-
-**启动后端：**
-```bash
-cd backend
-python run.py
-```
-
-**启动前端（新窗口）：**
-```bash
-cd frontend
-npm run dev
-```
-
-**启动悬浮窗（新窗口）：**
-```bash
-cd frontend
-npm run electron:dev
-```
-
-### 4. 使用
-
-1. 打开 Web 后台：http://127.0.0.1:3000
-2. 配置直播间：系统配置 → 平台配置 → 填写房间号
-3. 上传知识库（可选）：知识库管理 → 上传产品资料
-4. 在悬浮窗中查看弹幕，勾选需要回答的弹幕
-5. 点击「生成回复」，AI 自动生成回复
-
-## 配置说明
-
-### LLM 配置
-
-```yaml
-llm:
-  provider: deepseek        # 模型提供商
-  api_key: ""               # API Key
-  model: deepseek-chat      # 模型名称
-  base_url: ""              # API 地址（可选）
-  temperature: 0.3          # 温度（0-1）
-  max_tokens: 100           # 最大 token 数
-```
-
-支持的提供商：
-- `deepseek` - DeepSeek API
-- `openai` - OpenAI API
-- `qwen` - 通义千问 API
-
-### 平台配置
-
-```yaml
-platforms:
-  bilibili:
-    enabled: true
-    room_id: "12345"        # B站直播间号
-  douyin:
-    enabled: false
-    room_id: ""             # 抖音直播间 ID
-  wechat:
-    enabled: false
-    room_id: ""             # 视频号直播间 ID
-```
-
-### 回复风格
-
-```yaml
-reply:
-  max_length: 50            # 最大字数
-  style: "口语化"           # 风格：自然/专业/幽默/口语化
-  custom_prompt: ""         # 自定义提示词（可选）
-```
-
-## 项目结构
+### 项目结构
 
 ```
 DanmakuRescue/
@@ -154,7 +303,7 @@ DanmakuRescue/
 │   ├── src/
 │   │   ├── main/         # Electron 主进程
 │   │   └── renderer/     # 渲染进程
-│   │       ├── overlay/  # 悬浮窗
+│   │       ├── overlay/  # 透明悬浮窗
 │   │       └── admin/    # Web 后台
 │   └── package.json
 │
@@ -164,35 +313,7 @@ DanmakuRescue/
 └── README.md
 ```
 
-## 技术栈
-
-**后端：**
-- Python 3.10+
-- FastAPI
-- ChromaDB (向量数据库)
-- OpenAI SDK (LLM 调用)
-
-**前端：**
-- Electron
-- Vue 3
-- Element Plus
-- Vite
-
-## 常见问题
-
-### Q: 回复为空怎么办？
-A: 检查 API Key 是否正确，以及网络连接是否正常。
-
-### Q: 支持哪些直播平台？
-A: 目前完整支持 B站，抖音和视频号正在测试中。
-
-### Q: 如何上传知识库？
-A: 在 Web 后台的「知识库管理」页面上传 PDF、TXT、DOCX 等格式的文档。
-
-### Q: 可以自定义回复风格吗？
-A: 可以，在系统配置中选择预设风格，或填写自定义提示词。
-
-## 开发计划
+### 开发计划
 
 - [x] B站弹幕获取
 - [x] 意图识别
@@ -205,10 +326,10 @@ A: 可以，在系统配置中选择预设风格，或填写自定义提示词�
 - [ ] 多主播支持
 - [ ] 数据统计
 
-## License
-
-MIT
-
-## 贡献
+### 贡献
 
 欢迎提交 Issue 和 Pull Request！
+
+### 许可证
+
+本项目采用 MIT 许可证 - 详见 [LICENSE](LICENSE) 文件。
