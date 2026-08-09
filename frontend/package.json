@@ -2,7 +2,7 @@
   "name": "danmaku-rescue",
   "version": "1.0.0",
   "type": "module",
-  "description": "弹幕救场 - 透明悬浮窗",
+  "description": "DanmakuRescue - 透明悬浮窗",
   "main": "dist/main/index.js",
   "scripts": {
     "dev": "vite",

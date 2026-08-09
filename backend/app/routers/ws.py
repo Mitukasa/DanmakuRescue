@@ -13,7 +13,7 @@ from app.core.ws_manager import ws_manager
 from app.services.danmaku_service import danmaku_service
 from app.models.schemas import Danmaku
 
-logger = logging.getLogger("danmaku_rescue.routers.ws")
+logger = logging.getLogger("danmakurescue.routers.ws")
 
 router = APIRouter()
 

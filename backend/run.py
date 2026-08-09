@@ -1,5 +1,5 @@
 """
-启动脚本 - python run.py 启动弹幕救场后端服务
+启动脚本 - python run.py 启动DanmakuRescue后端服务
 """
 
 import sys
@@ -30,7 +30,7 @@ def main():
     port = server_cfg.get("port", 8000)
 
     print("=" * 50)
-    print("  弹幕救场 - 后端启动")
+    print("  DanmakuRescue - 后端启动")
     print("=" * 50)
     print(f"  后端 API:   http://{host}:{port}")
     print(f"  WebSocket:  ws://{host}:{port}/ws")

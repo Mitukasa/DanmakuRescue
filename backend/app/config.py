@@ -10,7 +10,7 @@ from typing import Any
 
 import yaml
 
-logger = logging.getLogger("danmaku_rescue.config")
+logger = logging.getLogger("danmakurescue.config")
 
 # 配置文件路径：项目本体/config/settings.yaml
 _CONFIG_DIR = Path(__file__).resolve().parent.parent.parent / "config"
@@ -24,7 +24,7 @@ def _find_config_path() -> Path:
     # 优先级：环境变量 > 项目本体/config > 同目录
     import os
 
-    env_path = os.environ.get("DANMAKU_RESCUE_CONFIG")
+    env_path = os.environ.get("DANMAKURESCUE_CONFIG")
     if env_path:
         p = Path(env_path)
         if p.is_file():
@@ -41,7 +41,7 @@ def _find_config_path() -> Path:
 
     raise FileNotFoundError(
         f"找不到配置文件 settings.yaml，已尝试：\n"
-        f"  - {env_path or '(未设置 DANMAKU_RESCUE_CONFIG)'}\n"
+        f"  - {env_path or '(未设置 DANMAKURESCUE_CONFIG)'}\n"
         f"  - {_CONFIG_PATH}\n"
         f"  - {fallback}"
     )

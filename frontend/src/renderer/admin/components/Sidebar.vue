@@ -9,7 +9,7 @@
   >
     <div class="sidebar-header">
       <div class="logo">弹</div>
-      <span class="title">弹幕救场</span>
+      <span class="title">DanmakuRescue</span>
     </div>
 
     <el-menu-item index="/dashboard">

@@ -21,7 +21,7 @@ from chromadb.config import Settings as ChromaSettings
 from app.config import get_rag_config
 from app.services.chunker import Chunk, ChunkStrategy, create_chunker
 
-logger = logging.getLogger("danmaku_rescue.rag_service")
+logger = logging.getLogger("danmakurescue.rag_service")
 
 # ChromaDB 数据持久化目录
 _DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"

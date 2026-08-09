@@ -18,7 +18,7 @@ import aiohttp
 
 from app.models.schemas import Danmaku, DanmakuType
 
-logger = logging.getLogger("danmaku_rescue.douyin_service")
+logger = logging.getLogger("danmakurescue.douyin_service")
 
 
 class DouyinDanmakuService:

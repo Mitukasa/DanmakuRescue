@@ -11,7 +11,7 @@ from fastapi import APIRouter
 from app.models.schemas import APIResponse
 from app.services.llm_service import llm_service
 
-logger = logging.getLogger("danmaku_rescue.routers.llm")
+logger = logging.getLogger("danmakurescue.routers.llm")
 
 router = APIRouter(prefix="/api/llm", tags=["LLM"])
 

@@ -26,7 +26,7 @@ from app.services.llm_service import llm_service
 from app.core.ws_manager import ws_manager
 from app.routers.history import save_reply_to_history
 
-logger = logging.getLogger("danmaku_rescue.routers.reply")
+logger = logging.getLogger("danmakurescue.routers.reply")
 
 router = APIRouter(prefix="/api", tags=["回复"])
 

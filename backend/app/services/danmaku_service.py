@@ -19,7 +19,7 @@ import aiohttp
 from app.config import get_platforms_config, get_config
 from app.models.schemas import Danmaku, DanmakuType
 
-logger = logging.getLogger("danmaku_rescue.danmaku_service")
+logger = logging.getLogger("danmakurescue.danmaku_service")
 
 
 # 确保 vendor 目录在 Python 路径中

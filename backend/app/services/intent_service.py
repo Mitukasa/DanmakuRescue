@@ -11,7 +11,7 @@ from app.config import get_intent_config
 from app.models.schemas import Danmaku, IntentResult, IntentType
 from app.services.llm_service import llm_service
 
-logger = logging.getLogger("danmaku_rescue.intent_service")
+logger = logging.getLogger("danmakurescue.intent_service")
 
 
 class IntentService:

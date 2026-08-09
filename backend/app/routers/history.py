@@ -14,7 +14,7 @@ from fastapi import APIRouter, Query
 
 from app.models.schemas import APIResponse, ReplyResult
 
-logger = logging.getLogger("danmaku_rescue.routers.history")
+logger = logging.getLogger("danmakurescue.routers.history")
 
 router = APIRouter(prefix="/api", tags=["历史"])
 

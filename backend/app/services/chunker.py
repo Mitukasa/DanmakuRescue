@@ -21,7 +21,7 @@ from typing import Any, Callable, Optional
 
 import numpy as np
 
-logger = logging.getLogger("danmaku_rescue.chunker")
+logger = logging.getLogger("danmakurescue.chunker")
 
 
 class ChunkStrategy(Enum):

@@ -22,7 +22,7 @@ from app.models.schemas import KnowledgeDoc
 from app.services.chunker import ChunkStrategy
 from app.services.rag_service import rag_service
 
-logger = logging.getLogger("danmaku_rescue.knowledge_service")
+logger = logging.getLogger("danmakurescue.knowledge_service")
 
 # 知识库元数据文件
 _DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"

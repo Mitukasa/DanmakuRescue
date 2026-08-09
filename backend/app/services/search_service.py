@@ -10,7 +10,7 @@ from typing import Any, Optional
 
 from app.config import get_search_config
 
-logger = logging.getLogger("danmaku_rescue.search_service")
+logger = logging.getLogger("danmakurescue.search_service")
 
 
 class SearchService:

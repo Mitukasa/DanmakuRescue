@@ -13,7 +13,7 @@ from typing import Any
 from fastapi import WebSocket
 from starlette.websockets import WebSocketState
 
-logger = logging.getLogger("danmaku_rescue.ws_manager")
+logger = logging.getLogger("danmakurescue.ws_manager")
 
 
 class WebSocketManager:

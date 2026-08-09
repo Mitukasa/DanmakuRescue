@@ -12,7 +12,7 @@ from app.models.schemas import APIResponse, KnowledgeDoc
 from app.services.knowledge_service import knowledge_service
 from app.services.rag_service import rag_service
 
-logger = logging.getLogger("danmaku_rescue.routers.knowledge")
+logger = logging.getLogger("danmakurescue.routers.knowledge")
 
 router = APIRouter(prefix="/api/knowledge", tags=["知识库"])
 

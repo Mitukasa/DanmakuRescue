@@ -1,6 +1,6 @@
 {
   "appId": "com.danmaku.rescue",
-  "productName": "弹幕救场",
+  "productName": "DanmakuRescue",
   "directories": {
     "output": "release"
   },

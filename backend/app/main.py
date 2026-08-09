@@ -24,14 +24,14 @@ logging.basicConfig(
     format="%(asctime)s [%(name)s] %(levelname)s: %(message)s",
     datefmt="%H:%M:%S",
 )
-logger = logging.getLogger("danmaku_rescue")
+logger = logging.getLogger("danmakurescue")
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     """应用生命周期管理"""
     logger.info("=" * 50)
-    logger.info("弹幕救场后端启动中...")
+    logger.info("DanmakuRescue后端启动中...")
     logger.info("=" * 50)
 
     # 加载配置
@@ -70,7 +70,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     yield
 
     # 关闭
-    logger.info("弹幕救场后端关闭中...")
+    logger.info("DanmakuRescue后端关闭中...")
     from app.services.danmaku_service import danmaku_service
     await danmaku_service.stop()
 
@@ -82,7 +82,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
 def create_app() -> FastAPI:
     """创建 FastAPI 应用"""
     app = FastAPI(
-        title="弹幕救场后端",
+        title="DanmakuRescue后端",
         description="直播弹幕智能回复系统 - 弹幕获取 → 意图识别 → RAG/搜索 → LLM 回复",
         version="0.1.0",
         lifespan=lifespan,

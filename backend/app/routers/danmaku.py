@@ -13,7 +13,7 @@ from typing import Optional
 from app.models.schemas import APIResponse
 from app.services.danmaku_service import danmaku_service
 
-logger = logging.getLogger("danmaku_rescue.routers.danmaku")
+logger = logging.getLogger("danmakurescue.routers.danmaku")
 
 router = APIRouter(prefix="/api/danmaku", tags=["弹幕"])
 

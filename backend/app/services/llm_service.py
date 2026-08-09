@@ -12,7 +12,7 @@ from openai import AsyncOpenAI, APIError, APIConnectionError
 
 from app.config import get_llm_config
 
-logger = logging.getLogger("danmaku_rescue.llm_service")
+logger = logging.getLogger("danmakurescue.llm_service")
 
 
 class LLMService:

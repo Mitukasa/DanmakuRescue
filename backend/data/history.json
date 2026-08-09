@@ -349,5 +349,14 @@
     "source": "search",
     "context": "（无搜索结果）",
     "created_at": "2026-08-08T13:39:45.413623+00:00"
+  },
+  {
+    "danmaku_id": "cb3d7c5b",
+    "danmaku_content": "主播介绍下自己",
+    "reply": "",
+    "intent": "GENERAL",
+    "source": "search",
+    "context": "（无搜索结果）",
+    "created_at": "2026-08-09T02:17:01.493996+00:00"
   }
 ]
