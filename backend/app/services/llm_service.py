@@ -97,12 +97,6 @@ class LLMService:
                 create_params["extra_body"] = {"think": False}
 
             response = await self._client.chat.completions.create(**create_params)
-            response = await self._client.chat.completions.create(
-                model=model,
-                messages=messages,
-                temperature=temp,
-                max_tokens=tokens,
-            )
             choice = response.choices[0]
             content = choice.message.content or ""
 
